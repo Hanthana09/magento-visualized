@@ -46,12 +46,13 @@ test('every lesson id in the curriculum is unique', () => {
   expect(new Set(ids).size).toBe(ids.length);
 });
 
-test('every lesson and step renders, forward and back, without errors', async ({ page }) => {
-  const errors = watchErrors(page);
-  const ids = await playableLessons(page);
-  expect(ids.length).toBeGreaterThan(0);
+// One test per curriculum lesson so they run in parallel; unwritten ("soon") lessons are skipped.
+for (const id of curriculum.flatMap((c) => c.lessons.map((l) => l.id))) {
+  test(`lesson ${id}: every step renders, forward and back, without errors`, async ({ page }) => {
+    const errors = watchErrors(page);
+    const playable = await playableLessons(page);
+    test.skip(!playable.includes(id), 'lesson not written yet');
 
-  for (const id of ids) {
     await page.goto(`/#/${id}/1`);
     const total = await page.locator('.pill').count();
     expect(total, `${id} has steps`).toBeGreaterThan(0);
@@ -72,9 +73,9 @@ test('every lesson and step renders, forward and back, without errors', async ({
       await page.goto(`/#/${id}/${n}`);
       await expectStep(page, n, total);
     }
-  }
-  expect(errors).toEqual([]);
-});
+    expect(errors).toEqual([]);
+  });
+}
 
 test('Space toggles autoplay, which advances one step at a time', async ({ page }) => {
   const errors = watchErrors(page);
