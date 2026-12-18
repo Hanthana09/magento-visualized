@@ -104,12 +104,12 @@ Exit: request-lifecycle lesson passes CI, works on mobile, has a live URL.
 
 Ask the user for the pinned Magento version first.
 
-- [ ] `layered-architecture`: Presentation, Service, Domain, Persistence layers
-- [ ] `module-anatomy`: `registration.php`, `module.xml`, `etc/`, `app/code` vs `vendor`
-- [ ] `cli-lifecycle`: `bin/magento` and `setup:upgrade`, `di:compile`, static content deploy
-- [ ] `areas`: areas and routing
-- [ ] `webapi-graphql`: REST and GraphQL requests (reuse the request-lifecycle scene shape)
-- [ ] Re-verify the existing `request-lifecycle` lesson (router sort orders, `Http::launch` order) against the pinned version.
+- [x] `layered-architecture`: Presentation, Service, Domain, Persistence layers
+- [x] `module-anatomy`: `registration.php`, `module.xml`, `etc/`, `app/code` vs `vendor`
+- [x] `cli-lifecycle`: `bin/magento` and `setup:upgrade`, `di:compile`, static content deploy
+- [x] `areas`: areas and routing
+- [x] `webapi-graphql`: REST and GraphQL requests (reuse the request-lifecycle scene shape)
+- [x] Re-verify the existing `request-lifecycle` lesson (router sort orders, `Http::launch` order) against the pinned version.
 
 Exit: chapters 1 and 2 complete.
 

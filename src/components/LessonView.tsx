@@ -73,7 +73,7 @@ export function LessonView({ onComplete }: { onComplete: (id: string) => void })
     return () => window.removeEventListener('keydown', onKey);
   }, [go, stepNo, togglePlay]);
 
-  if (!lesson) return <Navigate to="/request-lifecycle/1" replace />;
+  if (!lesson) return <Navigate to="/layered-architecture/1" replace />;
 
   const step = lesson.steps[stepNo - 1];
   const { Scene } = lesson;

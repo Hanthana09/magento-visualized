@@ -1,3 +1,16 @@
+// Verified against Magento 2.4.7 (tag 2.4.7, magento/magento2):
+//   pub/index.php, pub/ listing (index.php, static.php, get.php, cron.php, health_check.php), app/bootstrap.php
+//   lib/internal/Magento/Framework/App/Bootstrap.php (__construct creates the ObjectManager; createApplication;
+//     run: initErrorHandler, assertMaintenance, assertInstalled, launch, sendResponse)
+//   lib/internal/Magento/Framework/App/Http.php::launch (area by front name, area DI config, dispatch, renderResult,
+//     controller_front_send_response_before)
+//   lib/internal/Magento/Framework/App/FrontController.php::dispatch, processRequest, getActionResponse
+//   RouterList sortOrder: Robots 10, UrlRewrite 20, Store "standard" (Router\Base) 30, Cms 60, Store "default" 100
+//     (app/code/Magento/*/etc/frontend/di.xml)
+//   app/code/Magento/PageCache/etc/frontend/di.xml + Model/App/FrontController/BuiltinPlugin.php::aroundDispatch
+//   app/code/Magento/UrlRewrite/Controller/Router.php::match (setPathInfo to target, returns Forward)
+//   app/code/Magento/Customer/etc/frontend/routes.xml (customer → Magento_Customer), Controller/Account/Login.php
+//   Area front names: Store, Backend, Webapi, GraphQl etc/di.xml (AreaList)
 import type { Lesson, SceneProps } from '../types';
 import {
   ArrowDefs,
@@ -195,9 +208,9 @@ export const requestLifecycle: Lesson<RequestScene> = {
       kind: 'Flow',
       body: [
         'A shopper opens `/customer/account/login`. The web server (nginx or Apache) hands the request to PHP-FPM.',
-        'In a production layout `pub/` is the document root, so **`pub/index.php`** is the entry point for storefront, admin and REST requests alike. Nothing else in the codebase is directly reachable.',
+        'In a production layout `pub/` is the document root and **`pub/index.php`** handles every storefront, admin, REST and GraphQL request. The few other scripts there (`static.php`, `get.php`, `cron.php`, `health_check.php`) serve static files, media, cron and health checks.',
       ],
-      stat: { value: '1', label: 'PHP entry point for every storefront, admin and REST request' },
+      stat: { value: '1', label: 'PHP entry point for storefront, admin, REST and GraphQL requests' },
       scene: { active: ['browser', 'web', 'index'], packet: 'index', packetLabel: 'GET /customer/account/login' },
       learn: 0,
     },
@@ -205,19 +218,20 @@ export const requestLifecycle: Lesson<RequestScene> = {
       title: 'Bootstrap',
       kind: 'Code',
       body: [
-        '`index.php` is only a few lines. It loads `app/bootstrap.php` (autoloader, error handling), creates a **Bootstrap**, asks it to create the application class, and runs it.',
-        'Behind `createApplication()` the Bootstrap builds the **ObjectManager**. From here on, nearly every object is created through dependency injection.',
+        '`index.php` is only a few lines. It loads `app/bootstrap.php` (PHP version check, Composer autoloader), creates a **Bootstrap**, asks it for the application class and runs it.',
+        'Creating the Bootstrap builds the **ObjectManager**; `createApplication()` then asks it for `Http`. From here on, nearly every object is created through dependency injection.',
       ],
       scene: { active: ['index', 'boot'], packet: 'boot' },
       code: {
-        file: 'pub/index.php',
+        file: 'pub/index.php (excerpt)',
         lang: 'php',
-        snippet: `require __DIR__ . '/../app/bootstrap.php';
-$bootstrap = \\Magento\\Framework\\App\\Bootstrap::create(BP, $_SERVER);
-/** @var \\Magento\\Framework\\App\\Http $app */
+        snippet: `use Magento\\Framework\\App\\Bootstrap;
+
+require __DIR__ . '/../app/bootstrap.php';
+$bootstrap = Bootstrap::create(BP, $_SERVER);
 $app = $bootstrap->createApplication(\\Magento\\Framework\\App\\Http::class);
 $bootstrap->run($app);`,
-        focus: [2, 4, 5],
+        focus: [4, 5, 6],
       },
       learn: 1,
     },
@@ -225,7 +239,7 @@ $bootstrap->run($app);`,
       title: 'The application picks an area',
       kind: 'Concept',
       body: [
-        '`Bootstrap::run()` calls `Http::launch()`. The first thing it does is work out the **area** from the URL front name: `frontend`, `adminhtml`, `webapi_rest`, `graphql`, `crontab` and so on.',
+        '`Bootstrap::run()` sets an error handler, checks maintenance mode and installation, then calls `Http::launch()`. That first works out the **area** from the URL front name: `frontend`, `adminhtml`, `webapi_rest`, `webapi_soap` or `graphql`.',
         'It then loads that area\'s extra configuration (`etc/frontend/di.xml`, `etc/adminhtml/di.xml`, …) on top of the global one. The same interface can resolve to a different class in each area.',
       ],
       stat: { value: 'Area', label: 'decides which di.xml, routes, layout and events apply to this request' },
@@ -256,7 +270,7 @@ $bootstrap->run($app);`,
       kind: 'Code',
       body: [
         '`robots` and `urlrewrite` have nothing for this URL. The **standard** router splits the path into front name `customer`, controller `account`, action `login`.',
-        'The front name maps to module `Magento_Customer`, so the action class is `Magento\\Customer\\Controller\\Account\\Login`. A product URL like `blue-shirt.html` would be matched earlier by `urlrewrite` and rewritten to `catalog/product/view`.',
+        'The front name maps to module `Magento_Customer`, so the action class is `Magento\\Customer\\Controller\\Account\\Login`. A product URL like `blue-shirt.html` is caught earlier by `urlrewrite`, which rewrites the path to `catalog/product/view/...` and returns a `Forward`, so the loop runs again.',
       ],
       scene: {
         active: ['routers'],
@@ -268,10 +282,10 @@ $bootstrap->run($app);`,
       code: {
         file: 'FrontController (simplified)',
         lang: 'php',
-        snippet: `foreach ($this->routerList as $router) {
-    $action = $router->match($request);
-    if ($action) {
-        $result = $action->execute();
+        snippet: `foreach ($this->_routerList as $router) {
+    $actionInstance = $router->match($request);
+    if ($actionInstance) {
+        $result = $this->processRequest($request, $actionInstance);
         break;
     }
 }`,
@@ -294,7 +308,7 @@ $bootstrap->run($app);`,
       kind: 'Flow',
       body: [
         'Back in `Http::launch()` the result renders itself into the response: for a `Page` that means layout XML → blocks → `.phtml` templates → HTML.',
-        'Finally `Bootstrap::run()` sends the response (headers and body) back to the browser.',
+        'Just before returning, `launch()` dispatches `controller_front_send_response_before`. Finally `Bootstrap::run()` calls `sendResponse()` and the headers and body go back to the browser.',
       ],
       scene: { active: ['action', 'result', 'response', 'browser'], packet: 'response', packetLabel: '200 OK' },
     },

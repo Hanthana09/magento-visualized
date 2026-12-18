@@ -27,7 +27,7 @@ export default function App() {
       <Sidebar completed={completed} />
       <main className="content">
         <Routes>
-          <Route path="/" element={<Navigate to="/request-lifecycle/1" replace />} />
+          <Route path="/" element={<Navigate to="/layered-architecture/1" replace />} />
           <Route path="/dev/primitives" element={<PrimitivesGallery />} />
           <Route path="/:lessonId/:step" element={<LessonView onComplete={markDone} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
