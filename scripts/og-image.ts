@@ -17,7 +17,7 @@ const edge = (x1: number, y1: number, x2: number, y2: number, on = false) =>
 const html = `<!doctype html><html><body style="margin:0">
 <div style="width:1200px;height:630px;box-sizing:border-box;padding:64px 72px;background:radial-gradient(ellipse at top right,#2a1d15,#17120f 60%);color:#f1e8e1;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
   <div style="display:flex;align-items:center;gap:16px">
-    <div style="width:56px;height:56px;border-radius:14px;background:#e8814d;color:#1b0f08;font-weight:800;font-size:32px;display:grid;place-items:center">M</div>
+    <div style="width:56px;height:56px;border-radius:14px;background:#e8814d;color:#1b0f08;font-weight:800;font-size:32px;display:grid;place-items:center">E</div>
     <div style="font-size:30px;font-weight:700">${SITE.name}</div>
   </div>
   <div style="font-size:58px;font-weight:800;line-height:1.08;margin-top:54px;max-width:620px">Magento 2 architecture, animated.</div>

@@ -1,6 +1,6 @@
 # Launch post (draft)
 
-Status: draft, not published. Fill in the URL once the site is live, and settle the name first (see "Trademark" in docs/PROGRESS.md).
+Status: draft, not published. Fill in the URL once the site is live.
 
 ---
 
@@ -13,7 +13,7 @@ Status: draft, not published. Fill in the URL once the site is live, and settle 
 
 Magento 2 is hard to learn from the outside. The concepts aren't exotic: DI, interceptors, an ORM, a layout system. What's hard is that they're spread across XML files in hundreds of modules, and most explanations either stay vague or assume you already know where to look.
 
-So I built **[NAME]** ([URL]): animated, step-by-step lessons on how Magento 2 actually works, aimed at developers who know Laravel, Symfony or Spring and are new to Magento.
+So I built **E-Com** ([URL]): animated, step-by-step lessons on how Magento 2 actually works, aimed at developers who know Laravel, Symfony or Spring and are new to Magento.
 
 What's in it:
 

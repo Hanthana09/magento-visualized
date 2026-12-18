@@ -1,4 +1,4 @@
-# CLAUDE.md: Magento Visualized
+# CLAUDE.md: E-Com (Magento 2 architecture, animated)
 
 Animated, step-by-step lessons on Magento 2 / Adobe Commerce architecture, in the style of os-visualized.vercel.app.
 Static site, no backend. Vite + React 18 + TypeScript (strict) + Framer Motion + react-router (HashRouter).

@@ -3,12 +3,12 @@
 Pinned version: 2.4.7 (decided 2026-12-18). Verify against the official tag: `git clone --depth 1 --branch 2.4.7 --filter=blob:none --sparse https://github.com/magento/magento2.git` (the local m2-community install is 2.4.9, so don't use it as the source of truth)
 Repo visibility: private until the MVP (decided 2026-12-18); found public on 2026-12-18 as Hanthana09/magento-visualized
 Audience: developers coming from other stacks (Laravel, Symfony, Spring); skip PHP and web basics (decided 2026-12-18)
-Name/domain: Magento Visualized (provisional; see "Trademark" below before launch)
+Name/domain: E-Com (decided 2026-12-18; tagline "Magento 2 architecture, animated"). Domain: not chosen yet; keep "magento" out of it
 License: MIT for code, CC BY-SA 4.0 for content (Phase 8 default, 2026-12-18; change before launch if you prefer)
 Analytics: none (Phase 8 default, 2026-12-18)
 
 ## Current phase
-Phase 8: done except the launch itself (2026-12-18). Launch needs: a name decision (trademark), the publish decision, the Vercel import (live URL). The repo is already public (Hanthana09/magento-visualized).
+Phase 8: done except the launch itself (2026-12-18). Launch needs: the Vercel import (live URL), see docs/deploy.md. The repo is already public (Hanthana09/magento-visualized).
 
 ## Done
 - Starter: engine, request-lifecycle lesson
@@ -79,7 +79,7 @@ Phase 8: done except the launch itself (2026-12-18). Launch needs: a name decisi
   - Root route now opens `layered-architecture`
 
 ## Notes
-- Trademark (checked 2026-12-18 against adobe.com/legal/permissions/trademarks.html and the linked guidelines and trademark-list PDFs): "Magento" and "Magento Open Source" are on Adobe's trademark list. The general rules forbid an Adobe mark in a product, service or domain name. The rules for publications and training material allow the mark in a title if it is no more prominent than the rest of the title, if the site carries an all-caps "NOT AUTHORIZED, ENDORSED OR SPONSORED BY ADOBE" statement and the trademark attribution (both now in the sidebar, share pages, README and LICENSE-CONTENT), and if the site uses no Adobe logos. A domain containing "magento" needs Adobe's written permission. Before going public, decide: keep the name and ask Adobe for permission, or rename (for example "Visualized Commerce: Magento 2 architecture, animated") and use a domain without the mark. The orange "M" tile logo may be read as resembling Magento's logo; consider changing it.
+- Trademark (checked 2026-12-18 against adobe.com/legal/permissions/trademarks.html and the linked guidelines and trademark-list PDFs): "Magento" and "Magento Open Source" are on Adobe's trademark list. The general rules forbid an Adobe mark in a product, service or domain name. The rules for publications and training material allow the mark in a title if it is no more prominent than the rest of the title, if the site carries an all-caps "NOT AUTHORIZED, ENDORSED OR SPONSORED BY ADOBE" statement and the trademark attribution (both now in the sidebar, share pages, README and LICENSE-CONTENT), and if the site uses no Adobe logos. A domain containing "magento" needs Adobe's written permission. Resolved 2026-12-18: renamed to **E-Com**, with "Magento 2 architecture, animated" as a descriptive tagline, and the logo letter changed from M to E. Keep "magento" out of the domain. The GitHub repository is still named `magento-visualized`; a repository name is not a domain, but renaming it would be more consistent.
 - The main JS chunk is about 660 kB (all lessons in one bundle). Fine for now; lazy-loading lessons would help on slow mobile connections.
 - Data-layer facts (2.4.7): CMS block/page resource models save through the EntityManager, not AbstractDb::save (use customer groups for the classic path); patch aliases are only recorded after apply(), registration checks the class name only; EAV sample attribute ids in eavSql.ts are illustrative.
 - Plugin order facts (2.4.7): missing sortOrder = PHP_INT_MIN (runs first); an around plugin nests every plugin sorted after it, while its own before/after stay at the outer level; observers have no sortOrder.

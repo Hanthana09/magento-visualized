@@ -81,10 +81,10 @@ export default function App() {
           <span aria-hidden="true">☰</span>
         </button>
         <div className="brand">
-          <span className="logo" aria-hidden="true">M</span>
+          <span className="logo" aria-hidden="true">E</span>
           <div>
-            <strong>Magento Visualized</strong>
-            <small>Magento 2 architecture, animated</small>
+            <strong>{SITE.name}</strong>
+            <small>{SITE.tagline}</small>
           </div>
         </div>
         <nav className="tabs" aria-label="Sections">

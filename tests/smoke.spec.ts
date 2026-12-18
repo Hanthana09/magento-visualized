@@ -214,9 +214,9 @@ test('"/" resumes at the last lesson and step visited', async ({ page }) => {
 
 test('page titles follow the route', async ({ page }) => {
   await page.goto('/#/plugins/2');
-  await expect(page).toHaveTitle(/^Plugins.*\(step 2\) · Magento Visualized$/);
+  await expect(page).toHaveTitle(/^Plugins.*\(step 2\) · E-Com$/);
   await page.goto('/#/reference');
-  await expect(page).toHaveTitle('Reference · Magento Visualized');
+  await expect(page).toHaveTitle('Reference · E-Com');
 });
 
 test('each step links to a pre-filled GitHub issue', async ({ page }) => {
@@ -248,7 +248,7 @@ test('below 1000 px the course menu opens as a drawer and navigates', async ({ p
 
 test('static share pages describe each lesson and open the app', async ({ page, request }) => {
   const html = await (await request.get('/l/plugins/')).text();
-  expect(html).toContain('<title>Plugins (Interceptors) · Magento Visualized</title>');
+  expect(html).toContain('<title>Plugins (Interceptors) · E-Com</title>');
   expect(html).toContain('property="og:title"');
   await page.goto('/l/plugins/');
   await expect(page.locator('h1')).toHaveText('Plugins (Interceptors)');

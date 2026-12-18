@@ -1,6 +1,6 @@
 /** Site-wide constants shared by the app and the build scripts. */
 export const SITE = {
-  name: 'Magento Visualized',
+  name: 'E-Com',
   tagline: 'Magento 2 architecture, animated',
   description:
     'Animated, step-by-step lessons on Magento 2 / Adobe Commerce architecture: request flow, DI, plugins, data layer, frontend, caching and checkout.',

@@ -1,4 +1,6 @@
-# Magento Visualized
+# E-Com
+
+**Magento 2 architecture, animated.**
 
 Animated, step-by-step lessons on Magento 2 / Adobe Commerce architecture, for developers coming from other stacks (Laravel, Symfony, Spring).
 30 lessons across 9 chapters, from `pub/index.php` to checkout, each with a short quiz, plus a glossary, a cheat sheet and two playgrounds (a plugin-chain simulator and an EAV SQL explorer).
