@@ -156,11 +156,11 @@ Exit: chapter 7 complete.
 
 ### Phase 6: Commerce flows and capstones (4 to 5 days)
 
-- [ ] `quote-to-order`: quote, order, invoice, shipment
-- [ ] `totals-collectors`
-- [ ] `payment-shipping`: payment and shipping method pipelines
-- [ ] `life-of-add-to-cart`: capstone reusing earlier scenes
-- [ ] `life-of-product-page`: capstone reusing earlier scenes
+- [x] `quote-to-order`: quote, order, invoice, shipment
+- [x] `totals-collectors`
+- [x] `payment-shipping`: payment and shipping method pipelines
+- [x] `life-of-add-to-cart`: capstone reusing earlier scenes
+- [x] `life-of-product-page`: capstone reusing earlier scenes
 
 Exit: full course playable.
 

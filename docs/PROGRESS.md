@@ -6,7 +6,7 @@ Audience: developers coming from other stacks (Laravel, Symfony, Spring); skip P
 Name/domain: Magento Visualized (provisional)
 
 ## Current phase
-Phase 5: done (2026-12-18). Next: Phase 6 (commerce flows and capstones). Still open: MVP publish decision, Vercel import (live URL).
+Phase 6: done (2026-12-18); the full course (30 lessons) is playable. Next: Phase 7 (learning features). Still open: MVP publish decision, Vercel import (live URL).
 
 ## Done
 - Starter: engine, request-lifecycle lesson
@@ -40,6 +40,12 @@ Phase 5: done (2026-12-18). Next: Phase 6 (commerce flows and capstones). Still 
   - Lessons `scopes`, `indexers`, `caching`, `queues-cron`, `acl-admin`; chapter 7 complete
   - Config precedence in `scopes` follows `systemConfigSourceAggregated` (config.xml 10, DB 100, app/etc 1000) plus the `EnvironmentPlaceholder` preprocessor for `CONFIG__…` variables
   - `queues-cron` uses the Catalog mass attribute update (bulk operations) as its example; `acl-admin` uses CMS pages
+
+- Phase 6 (2026-12-18):
+  - Lessons `quote-to-order`, `totals-collectors`, `payment-shipping`, capstones `life-of-add-to-cart` and `life-of-product-page`; chapter 8 and the capstones complete
+  - Example amounts in `totals-collectors` (prices, 10% coupon, 8% tax) are illustrative; flat rate 5.00 per item is the core default
+  - No core 2.4.7 module declares a payment gateway `Adapter` facade, so `payment-shipping` shows the gateway di.xml with an invented `Vendor\Pay` module (labelled)
+  - The product-page capstone cites Hyvä's `private-content.phtml` (public repo); re-check it in the Phase 8 accuracy review
 
 ## Needs verification
 - (none) All Phase 1 lessons verified against the 2.4.7 tag; sources are listed in each lesson's header comment.

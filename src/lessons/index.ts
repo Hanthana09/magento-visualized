@@ -7,6 +7,11 @@ import { indexers } from './indexers';
 import { caching } from './caching';
 import { queuesCron } from './queuesCron';
 import { aclAdmin } from './aclAdmin';
+import { quoteToOrder } from './quoteToOrder';
+import { totalsCollectors } from './totalsCollectors';
+import { paymentShipping } from './paymentShipping';
+import { lifeOfAddToCart } from './lifeOfAddToCart';
+import { lifeOfProductPage } from './lifeOfProductPage';
 import { layoutXml } from './layoutXml';
 import { eventsObservers } from './eventsObservers';
 import { factoriesProxies } from './factoriesProxies';
@@ -55,4 +60,9 @@ export const lessons: Record<string, Lesson> = {
   [caching.id]: caching,
   [queuesCron.id]: queuesCron,
   [aclAdmin.id]: aclAdmin,
+  [quoteToOrder.id]: quoteToOrder,
+  [totalsCollectors.id]: totalsCollectors,
+  [paymentShipping.id]: paymentShipping,
+  [lifeOfAddToCart.id]: lifeOfAddToCart,
+  [lifeOfProductPage.id]: lifeOfProductPage,
 };
