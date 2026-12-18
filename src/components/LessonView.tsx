@@ -1,0 +1,194 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { lessons } from '../lessons';
+import { curriculum } from '../curriculum';
+import { RichText } from './RichText';
+import { CodePanel } from './CodePanel';
+import { useMediaQuery } from './useMediaQuery';
+import type { Step } from '../types';
+
+/** Autoplay dwell time: enough to read the step, within 5 to 14 seconds. */
+function dwellMs(step: Step<unknown>): number {
+  const words = step.body.join(' ').split(/\s+/).length;
+  return Math.min(Math.max(2500 + words * 220, 5000), 14000);
+}
+
+export function LessonView({ onComplete }: { onComplete: (id: string) => void }) {
+  const { lessonId = '', step: stepParam = '1' } = useParams();
+  const navigate = useNavigate();
+  const lesson = lessons[lessonId];
+  const compact = useMediaQuery('(max-width: 640px)');
+  const [playing, setPlaying] = useState(false);
+
+  const total = lesson?.steps.length ?? 0;
+  const parsed = parseInt(stepParam, 10);
+  const stepNo = Number.isFinite(parsed) ? Math.min(Math.max(parsed, 1), Math.max(total, 1)) : 1;
+
+  const go = useCallback(
+    (n: number) => {
+      if (!lesson) return;
+      navigate(`/${lesson.id}/${Math.min(Math.max(n, 1), total)}`);
+    },
+    [lesson, navigate, total],
+  );
+
+  useEffect(() => {
+    if (lesson && stepNo === total) onComplete(lesson.id);
+  }, [lesson, stepNo, total, onComplete]);
+
+  const togglePlay = useCallback(() => {
+    if (playing) return setPlaying(false);
+    if (stepNo === total) go(1); // replay from the start
+    setPlaying(true);
+  }, [playing, stepNo, total, go]);
+
+  // Stop autoplay when switching lessons.
+  useEffect(() => setPlaying(false), [lessonId]);
+
+  // Autoplay only navigates; the scene still animates from the step's declared state.
+  useEffect(() => {
+    if (!playing || !lesson) return;
+    if (stepNo >= total) {
+      setPlaying(false);
+      return;
+    }
+    const t = window.setTimeout(() => go(stepNo + 1), dwellMs(lesson.steps[stepNo - 1]));
+    return () => window.clearTimeout(t);
+  }, [playing, lesson, stepNo, total, go]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLElement && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === ' ') {
+        e.preventDefault(); // also stops a focused button from being "clicked" by Space
+        togglePlay();
+      } else if (e.key === 'ArrowRight') {
+        go(stepNo + 1);
+      } else if (e.key === 'ArrowLeft') {
+        go(stepNo - 1);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [go, stepNo, togglePlay]);
+
+  if (!lesson) return <Navigate to="/request-lifecycle/1" replace />;
+
+  const step = lesson.steps[stepNo - 1];
+  const { Scene } = lesson;
+
+  const chapter = curriculum.find((c) => c.lessons.some((l) => l.id === lesson.id));
+  const lessonIndex = curriculum.flatMap((c) => c.lessons).findIndex((l) => l.id === lesson.id) + 1;
+  const totalLessons = curriculum.reduce((n, c) => n + c.lessons.length, 0);
+
+  // A "You'll learn" item is ticked once its step has been reached.
+  const learned = lesson.learn.map((_, i) => {
+    const at = lesson.steps.findIndex((s) => s.learn === i);
+    return at !== -1 && stepNo - 1 >= at;
+  });
+  const learnedCount = learned.filter(Boolean).length;
+
+  return (
+    <div className="lesson">
+      <div className="lesson-main">
+        <header className="lesson-head">
+          <h1>{lesson.title}</h1>
+          <p>{lesson.summary}</p>
+        </header>
+        <div className="stage">
+          <div className={`scene-wrap ${compact ? 'compact' : ''}`}>
+            <Scene state={step.scene} compact={compact} />
+          </div>
+          {step.code && <CodePanel {...step.code} />}
+        </div>
+      </div>
+
+      <aside className="panel">
+        <section className="card step-card">
+          <div className="step-meta">
+            <span>
+              Step {stepNo} of {total}
+            </span>
+            <span className="tag">{step.kind}</span>
+          </div>
+          <h2>{step.title}</h2>
+          {step.body.map((p, i) => (
+            <p key={i}>
+              <RichText text={p} />
+            </p>
+          ))}
+          {step.stat && (
+            <div className="stat">
+              <b>{step.stat.value}</b>
+              <span>{step.stat.label}</span>
+            </div>
+          )}
+        </section>
+
+        <section className="card learn-card">
+          <div className="step-meta">
+            <span>You’ll learn</span>
+            <span>
+              {learnedCount}/{lesson.learn.length}
+            </span>
+          </div>
+          <ul>
+            {lesson.learn.map((item, i) => (
+              <li key={item} className={learned[i] ? 'done' : ''}>
+                <span className="check">{learned[i] ? '✓' : ''}</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </aside>
+
+      <footer className="bottom-bar">
+        <div className="lesson-id">
+          <small>
+            Lesson {lessonIndex} of {totalLessons} · {lesson.minutes} min
+            {chapter ? ` · ${chapter.title.replace(/^\d+\.\s*/, '')}` : ''}
+          </small>
+          <strong>{lesson.title}</strong>
+        </div>
+        <div className="pills">
+          {lesson.steps.map((s, i) => (
+            <button
+              key={s.title}
+              className={`pill ${i + 1 === stepNo ? 'on' : ''}`}
+              onClick={() => go(i + 1)}
+              title={s.title}
+            >
+              {i + 1 === stepNo ? s.title : i + 1}
+            </button>
+          ))}
+        </div>
+        <div className="nav-buttons">
+          <button
+            className={`btn play ${playing ? 'on' : ''}`}
+            onClick={togglePlay}
+            aria-pressed={playing}
+            aria-label={playing ? 'Pause autoplay (Space)' : 'Autoplay (Space)'}
+            title={playing ? 'Pause (Space)' : 'Autoplay (Space)'}
+          >
+            {playing ? '❚❚' : '▶'}
+            {playing && (
+              <span
+                key={stepNo}
+                className="play-progress"
+                style={{ animationDuration: `${dwellMs(step)}ms` }}
+              />
+            )}
+          </button>
+          <button className="btn" onClick={() => go(stepNo - 1)} disabled={stepNo === 1}>
+            ← Previous
+          </button>
+          <button className="btn primary" onClick={() => go(stepNo + 1)} disabled={stepNo === total}>
+            Next →
+          </button>
+        </div>
+      </footer>
+    </div>
+  );
+}
