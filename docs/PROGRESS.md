@@ -6,7 +6,7 @@ Audience: developers coming from other stacks (Laravel, Symfony, Spring); skip P
 Name/domain: Magento Visualized (provisional)
 
 ## Current phase
-Phase 6: done (2026-12-18); the full course (30 lessons) is playable. Next: Phase 7 (learning features). Still open: MVP publish decision, Vercel import (live URL).
+Phase 7: done (2026-12-18). Next: Phase 8 (polish and launch). Still open: MVP publish decision, Vercel import (live URL).
 
 ## Done
 - Starter: engine, request-lifecycle lesson
@@ -46,6 +46,14 @@ Phase 6: done (2026-12-18); the full course (30 lessons) is playable. Next: Phas
   - Example amounts in `totals-collectors` (prices, 10% coupon, 8% tax) are illustrative; flat rate 5.00 per item is the core default
   - No core 2.4.7 module declares a payment gateway `Adapter` facade, so `payment-shipping` shows the gateway di.xml with an invented `Vendor\Pay` module (labelled)
   - The product-page capstone cites Hyvä's `private-content.phtml` (public repo); re-check it in the Phase 8 accuracy review
+
+- Phase 7 (2026-12-18):
+  - Exercises tab (`#/exercises`, `src/exercises/`): 3 questions per lesson (90), each with an explanation and a "Review step" link; best score kept in localStorage and shown in the sidebar; the last step of each lesson links to its quiz
+  - Reference tab (`#/reference/:slug`, `src/reference/`): 53 glossary terms and a cheat sheet of XML files, view files, key classes and CLI commands. Lesson text links a term when an inline `code` or **bold** span matches it (once per step)
+  - Ctrl+K / ⌘K search (`cmdk`) over lessons, steps and glossary, with word matching instead of cmdk's fuzzy default
+  - Progress: per-chapter bars, a "Continue" link, and `#/` resumes at the last lesson and step visited
+  - `npm run validate` checks quizzes (counts, answers, steps) and the glossary (slugs, lessons, steps, and that every match string occurs in lesson text)
+  - Quiz answers and glossary definitions restate lesson text that was verified in earlier phases; include them in the Phase 8 accuracy review
 
 ## Needs verification
 - (none) All Phase 1 lessons verified against the 2.4.7 tag; sources are listed in each lesson's header comment.

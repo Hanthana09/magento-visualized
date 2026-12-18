@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { lessons } from '../lessons';
 import { curriculum } from '../curriculum';
-import { RichText } from './RichText';
+import { RichText, termsIn } from './RichText';
 import { CodePanel } from './CodePanel';
 import { useMediaQuery } from './useMediaQuery';
 import type { Step } from '../types';
+import { useProgress } from '../progress';
+import { quizzes } from '../exercises/quizzes';
 
 /** Autoplay dwell time: enough to read the step, within 5 to 14 seconds. */
 function dwellMs(step: Step<unknown>): number {
@@ -13,7 +15,8 @@ function dwellMs(step: Step<unknown>): number {
   return Math.min(Math.max(2500 + words * 220, 5000), 14000);
 }
 
-export function LessonView({ onComplete }: { onComplete: (id: string) => void }) {
+export function LessonView() {
+  const { markDone, setLast } = useProgress();
   const { lessonId = '', step: stepParam = '1' } = useParams();
   const navigate = useNavigate();
   const lesson = lessons[lessonId];
@@ -33,8 +36,10 @@ export function LessonView({ onComplete }: { onComplete: (id: string) => void })
   );
 
   useEffect(() => {
-    if (lesson && stepNo === total) onComplete(lesson.id);
-  }, [lesson, stepNo, total, onComplete]);
+    if (!lesson) return;
+    setLast(lesson.id, stepNo);
+    if (stepNo === total) markDone(lesson.id);
+  }, [lesson, stepNo, total, markDone, setLast]);
 
   const togglePlay = useCallback(() => {
     if (playing) return setPlaying(false);
@@ -88,6 +93,8 @@ export function LessonView({ onComplete }: { onComplete: (id: string) => void })
     return at !== -1 && stepNo - 1 >= at;
   });
   const learnedCount = learned.filter(Boolean).length;
+  // Glossary terms link once per step: each paragraph skips terms linked earlier.
+  const skips = step.body.map((_, i) => new Set(step.body.slice(0, i).flatMap(termsIn)));
 
   return (
     <div className="lesson">
@@ -115,9 +122,14 @@ export function LessonView({ onComplete }: { onComplete: (id: string) => void })
           <h2>{step.title}</h2>
           {step.body.map((p, i) => (
             <p key={i}>
-              <RichText text={p} />
+              <RichText text={p} glossaryLinks skip={skips[i]} />
             </p>
           ))}
+          {stepNo === total && quizzes[lesson.id] && (
+            <Link className="btn primary quiz-link" to={`/exercises/${lesson.id}`}>
+              Test yourself: {quizzes[lesson.id].length}-question quiz →
+            </Link>
+          )}
           {step.stat && (
             <div className="stat">
               <b>{step.stat.value}</b>

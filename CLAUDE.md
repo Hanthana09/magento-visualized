@@ -166,10 +166,10 @@ Exit: full course playable.
 
 ### Phase 7: Learning features (3 to 4 days)
 
-- [ ] Exercises tab: end-of-lesson quiz (3 to 5 questions per lesson, data-driven, answers explained).
-- [ ] Reference tab: glossary and cheat sheet of key classes and XML files; link terms from lesson steps.
-- [ ] Ctrl+K search over lessons, steps and glossary (`cmdk`).
-- [ ] Per-chapter progress; resume where the user left off.
+- [x] Exercises tab: end-of-lesson quiz (3 to 5 questions per lesson, data-driven, answers explained).
+- [x] Reference tab: glossary and cheat sheet of key classes and XML files; link terms from lesson steps.
+- [x] Ctrl+K search over lessons, steps and glossary (`cmdk`).
+- [x] Per-chapter progress; resume where the user left off.
 
 Exit: all four top tabs work.
 

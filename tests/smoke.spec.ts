@@ -147,3 +147,67 @@ test('EAV explorer builds SQL and reacts to store and filters', async ({ page })
   await noHorizontalOverflow(page);
   expect(errors).toEqual([]);
 });
+
+test('exercises: a quiz explains answers, scores and records the best score', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#/exercises');
+  await expect(page.locator('.ex-card')).toHaveCount(30);
+  await page.locator('.ex-card').first().click();
+  const questions = page.locator('.question');
+  const n = await questions.count();
+  expect(n).toBeGreaterThanOrEqual(3);
+  for (let i = 0; i < n; i++) {
+    await questions.nth(i).locator('.option').first().click();
+    await expect(questions.nth(i).locator('.why')).toBeVisible();
+    await expect(questions.nth(i).locator('.option.right')).toHaveCount(1);
+  }
+  await expect(page.locator('.quiz-foot')).toContainText(/You scored \d+\/\d+/);
+  await page.getByRole('link', { name: '← All exercises' }).click();
+  await expect(page.locator('.ex-card em').first()).toContainText(/Best \d+\/\d+/);
+  await noHorizontalOverflow(page);
+  expect(errors).toEqual([]);
+});
+
+test('the last step of a lesson links to its quiz', async ({ page }) => {
+  await page.goto('/#/plugins/1');
+  const total = await page.locator('.pill').count();
+  await page.goto(`/#/plugins/${total}`);
+  await page.getByRole('link', { name: /Test yourself/ }).click();
+  await expect(page).toHaveURL(/#\/exercises\/plugins$/);
+});
+
+test('reference: glossary terms link from lessons and back', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#/object-manager/1');
+  const term = page.locator('.step-card a.term').first();
+  await expect(term).toBeVisible();
+  await term.click();
+  await expect(page).toHaveURL(/#\/reference\/[a-z-]+$/);
+  await expect(page.locator('.term-row.on')).toHaveCount(1);
+  await page.getByLabel('Filter glossary terms').fill('changelog');
+  await expect(page.locator('.term-row')).toHaveCount(1);
+  await expect(page.locator('.cheat table').first()).toBeVisible();
+  await noHorizontalOverflow(page);
+  expect(errors).toEqual([]);
+});
+
+test('Ctrl+K searches steps and navigates', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#/layered-architecture/1');
+  await expect(page.locator('.step-card h2')).toBeVisible();
+  await page.keyboard.press('Control+k');
+  const input = page.getByPlaceholder('Search lessons, steps and terms…');
+  await expect(input).toBeVisible();
+  await input.fill('changelog');
+  await page.keyboard.press('Enter');
+  await expect(input).toBeHidden();
+  await expect(page).not.toHaveURL(/layered-architecture/);
+  expect(errors).toEqual([]);
+});
+
+test('"/" resumes at the last lesson and step visited', async ({ page }) => {
+  await page.goto('/#/caching/3');
+  await expect(page.locator('.step-meta').first()).toContainText('Step 3 of');
+  await page.goto('/#/');
+  await expect(page).toHaveURL(/#\/caching\/3$/);
+});

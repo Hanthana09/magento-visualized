@@ -8,6 +8,8 @@ import type { Lesson } from '../src/types';
 import { runChain, type PluginDef } from '../src/playground/pluginChain';
 import { pluginLessonTrace } from '../src/lessons/plugins';
 import { runEavQuery } from '../src/playground/eavSql';
+import { quizzes } from '../src/exercises/quizzes';
+import { cheatSheet, glossary } from '../src/reference/glossary';
 
 const errors: string[] = [];
 const fail = (where: string, msg: string) => errors.push(`${where}: ${msg}`);
@@ -219,6 +221,53 @@ for (const c of eavCases) {
     JSON.stringify(r.entityIds) === JSON.stringify(c.ids) && r.joins === c.joins && r.unions === c.unions && (c.check?.(r) ?? true);
   if (!ok) fail(`eav model "${c.name}"`, `got ids ${r.entityIds.join(',')}, joins ${r.joins}, unions ${r.unions}`);
 }
+
+
+// Exercises: every playable lesson has 3 to 5 questions; options, answers and steps are valid.
+for (const id of Object.keys(lessons)) if (!quizzes[id]) fail(`quiz "${id}"`, 'lesson has no quiz');
+for (const [id, qs] of Object.entries(quizzes)) {
+  const at = `quiz "${id}"`;
+  const lesson = lessons[id];
+  if (!lesson) {
+    fail(at, 'no registered lesson with this id');
+    continue;
+  }
+  if (qs.length < 3 || qs.length > 5) fail(at, `has ${qs.length} questions; expected 3 to 5`);
+  qs.forEach((q, i) => {
+    const w = `${at} question ${i + 1}`;
+    if (q.options.length < 2 || q.options.length > 4) fail(w, `has ${q.options.length} options; expected 2 to 4`);
+    if (new Set(q.options).size !== q.options.length) fail(w, 'duplicate options');
+    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) fail(w, `answer ${q.answer} out of range`);
+    if (!Number.isInteger(q.step) || q.step < 1 || q.step > lesson.steps.length) fail(w, `step ${q.step} does not exist`);
+    if (!q.why.trim()) fail(w, 'missing explanation');
+  });
+}
+
+// Reference: glossary slugs and matches are unique, lessons and steps exist, and every
+// match string appears in lesson text as `code` or **bold** (so it actually links).
+const spans = new Set<string>();
+for (const l of Object.values(lessons))
+  for (const s of l.steps)
+    for (const p of s.body)
+      for (const m of p.matchAll(/`([^`]+)`|\*\*([^*]+)\*\*/g)) spans.add((m[1] ?? m[2]).toLowerCase());
+const slugs = new Set<string>();
+const matches = new Map<string, string>();
+for (const t of glossary) {
+  const at = `glossary "${t.slug}"`;
+  if (slugs.has(t.slug)) fail(at, 'duplicate slug');
+  slugs.add(t.slug);
+  const lesson = lessons[t.lesson];
+  if (!lesson) fail(at, `unknown lesson "${t.lesson}"`);
+  else if (t.step < 1 || t.step > lesson.steps.length) fail(at, `step ${t.step} does not exist`);
+  for (const m of t.match) {
+    const k = m.toLowerCase();
+    if (matches.has(k)) fail(at, `match "${m}" already used by "${matches.get(k)}"`);
+    matches.set(k, t.slug);
+    if (!spans.has(k)) fail(at, `match "${m}" never appears as code or bold in a lesson`);
+  }
+}
+for (const g of cheatSheet)
+  for (const r of g.rows) if (!lessons[r.lesson]) fail(`cheat sheet "${r.name}"`, `unknown lesson "${r.lesson}"`);
 
 if (errors.length) {
   console.error(`validate: ${errors.length} problem(s)\n` + errors.map((e) => `  - ${e}`).join('\n'));
