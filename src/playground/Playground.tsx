@@ -144,7 +144,7 @@ function PluginEditor({ row, onChange, onRemove }: { row: Row; onChange: (r: Row
   );
 }
 
-export function Playground() {
+export function PluginChainTool() {
   const [rows, setRows] = useState<Row[]>(() => withIds(presets[0].plugins));
   const [amount, setAmount] = useState(100);
 
@@ -164,7 +164,7 @@ export function Playground() {
   const update = (id: number, r: Row) => setRows((rs) => rs.map((x) => (x.id === id ? r : x)));
 
   return (
-    <div className="playground">
+    <>
       <header className="lesson-head">
         <h1>Plugin chain simulator</h1>
         <p>
@@ -285,6 +285,6 @@ export function Playground() {
           </div>
         </section>
       </div>
-    </div>
+    </>
   );
 }

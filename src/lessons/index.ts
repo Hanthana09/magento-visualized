@@ -1,6 +1,8 @@
 import type { Lesson } from '../types';
 import { areas } from './areas';
 import { cliLifecycle } from './cliLifecycle';
+import { declarativeSchema } from './declarativeSchema';
+import { eav } from './eav';
 import { eventsObservers } from './eventsObservers';
 import { factoriesProxies } from './factoriesProxies';
 import { layeredArchitecture } from './layeredArchitecture';
@@ -9,6 +11,8 @@ import { objectManager } from './objectManager';
 import { pluginVsObserver } from './pluginVsObserver';
 import { plugins } from './plugins';
 import { preferencesVirtualTypes } from './preferencesVirtualTypes';
+import { resourceModels } from './resourceModels';
+import { serviceContracts } from './serviceContracts';
 import { requestLifecycle } from './requestLifecycle';
 import { webapiGraphql } from './webapiGraphql';
 
@@ -29,4 +33,8 @@ export const lessons: Record<string, Lesson> = {
   [plugins.id]: plugins,
   [eventsObservers.id]: eventsObservers,
   [pluginVsObserver.id]: pluginVsObserver,
+  [serviceContracts.id]: serviceContracts,
+  [resourceModels.id]: resourceModels,
+  [declarativeSchema.id]: declarativeSchema,
+  [eav.id]: eav,
 };

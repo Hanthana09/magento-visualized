@@ -7,6 +7,7 @@ import { lessons } from '../src/lessons';
 import type { Lesson } from '../src/types';
 import { runChain, type PluginDef } from '../src/playground/pluginChain';
 import { pluginLessonTrace } from '../src/lessons/plugins';
+import { runEavQuery } from '../src/playground/eavSql';
 
 const errors: string[] = [];
 const fail = (where: string, msg: string) => errors.push(`${where}: ${msg}`);
@@ -133,6 +134,91 @@ for (const c of chainCases) {
 const lessonLast = pluginLessonTrace[pluginLessonTrace.length - 1].cells[2];
 if (Number(lessonLast) !== chainCases[0].result || pluginLessonTrace.length !== chainCases[0].order.length)
   fail('lesson "plugins"', 'trace table does not match the plugin-chain engine');
+
+// EAV model: cases worked out by hand from the Eav and Catalog collection classes (Magento 2.4.7).
+const eavCases: {
+  name: string;
+  q: Parameters<typeof runEavQuery>[0];
+  ids: number[];
+  joins: number;
+  unions: number;
+  check?: (r: ReturnType<typeof runEavQuery>) => boolean;
+}[] = [
+  {
+    name: 'select name+status, store 0: two SELECTs glued by UNION ALL',
+    q: { select: ['name', 'status'], filters: [], storeId: 0, pageSize: 20 },
+    ids: [1, 2, 3, 4],
+    joins: 0,
+    unions: 2,
+    check: (r) => r.valuesSql!.split('UNION ALL').length === 2 && r.items[0].name === 'Basic Tee' && r.items[1].status === '1',
+  },
+  {
+    name: 'store view 1 falls back to store 0 per value',
+    q: { select: ['name', 'status'], filters: [], storeId: 1, pageSize: 20 },
+    ids: [1, 2, 3, 4],
+    joins: 0,
+    unions: 2,
+    check: (r) =>
+      r.items[0].name === 'Basic T-Shirt' && r.items[1].name === 'Striped Tee' && r.items[1].status === '2' &&
+      r.valuesSql!.includes('(t_d.store_id = IFNULL(t_s.store_id, 0))'),
+  },
+  {
+    name: 'status filter in store view 1: default + store join, store override wins',
+    q: { select: [], filters: [{ code: 'status', value: '1' }], storeId: 1, pageSize: 20 },
+    ids: [1, 3, 4],
+    joins: 2,
+    unions: 0,
+    check: (r) =>
+      r.mainSql ===
+      [
+        'SELECT e.*,',
+        '       IF(at_status.value_id > 0, at_status.value, at_status_default.value) AS status',
+        'FROM catalog_product_entity AS e',
+        'INNER JOIN catalog_product_entity_int AS at_status_default',
+        "  ON (at_status_default.entity_id = e.entity_id) AND (at_status_default.attribute_id = '97') AND at_status_default.store_id = 0",
+        'LEFT JOIN catalog_product_entity_int AS at_status',
+        "  ON (at_status.entity_id = e.entity_id) AND (at_status.attribute_id = '97') AND (at_status.store_id = 1)",
+        "WHERE (IF(at_status.value_id > 0, at_status.value, at_status_default.value) = '1')",
+        'LIMIT 20',
+      ].join('\n'),
+  },
+  {
+    name: 'status filter in store 0: one join',
+    q: { select: [], filters: [{ code: 'status', value: '1' }], storeId: 0, pageSize: 20 },
+    ids: [1, 2, 3, 4],
+    joins: 1,
+    unions: 0,
+  },
+  {
+    name: 'static filter is a WHERE on e',
+    q: { select: ['name'], filters: [{ code: 'sku', value: 'TEE-1' }], storeId: 0, pageSize: 20 },
+    ids: [1],
+    joins: 0,
+    unions: 1,
+    check: (r) => r.mainSql.includes("WHERE (e.sku = 'TEE-1')"),
+  },
+  {
+    name: 'a filtered attribute is not loaded again',
+    q: { select: ['name'], filters: [{ code: 'name', value: 'Tote' }], storeId: 1, pageSize: 20 },
+    ids: [3],
+    joins: 2,
+    unions: 0,
+    check: (r) => r.valuesSql === null && r.items[0].name === 'Tote',
+  },
+  {
+    name: 'inner join drops products without a value; LIMIT applies',
+    q: { select: ['description'], filters: [{ code: 'visibility', value: '4' }], storeId: 0, pageSize: 2 },
+    ids: [1, 2],
+    joins: 1,
+    unions: 1,
+  },
+];
+for (const c of eavCases) {
+  const r = runEavQuery(c.q);
+  const ok =
+    JSON.stringify(r.entityIds) === JSON.stringify(c.ids) && r.joins === c.joins && r.unions === c.unions && (c.check?.(r) ?? true);
+  if (!ok) fail(`eav model "${c.name}"`, `got ids ${r.entityIds.join(',')}, joins ${r.joins}, unions ${r.unions}`);
+}
 
 if (errors.length) {
   console.error(`validate: ${errors.length} problem(s)\n` + errors.map((e) => `  - ${e}`).join('\n'));

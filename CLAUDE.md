@@ -127,11 +127,11 @@ Exit: chapters 3 and 4 complete; Playground tool works. **MVP: stop here and ask
 
 ### Phase 3: Data layer (4 to 5 days)
 
-- [ ] `service-contracts`: Service Contracts and repositories (`Api` vs `Model`, `SearchCriteria`)
-- [ ] `resource-models`: models, resource models, collections
-- [ ] `declarative-schema`: `db_schema.xml`, data and schema patches
-- [ ] `eav`: attribute tables, value-per-row storage, flat tables, why EAV gets slow
-- [ ] Playground v2: EAV explorer (pick attributes, see joins and generated SQL)
+- [x] `service-contracts`: Service Contracts and repositories (`Api` vs `Model`, `SearchCriteria`)
+- [x] `resource-models`: models, resource models, collections
+- [x] `declarative-schema`: `db_schema.xml`, data and schema patches
+- [x] `eav`: attribute tables, value-per-row storage, flat tables, why EAV gets slow
+- [x] Playground v2: EAV explorer (pick attributes, see joins and generated SQL)
 
 Exit: chapter 5 complete.
 

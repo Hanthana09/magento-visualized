@@ -6,7 +6,7 @@ Audience: developers coming from other stacks (Laravel, Symfony, Spring); skip P
 Name/domain: Magento Visualized (provisional)
 
 ## Current phase
-Phase 2: done (2026-12-18). MVP (Phases 0 to 2) complete; waiting on the user's decision about publishing. Phase 0's live Vercel URL is still waiting on the user to import the repo in Vercel.
+Phase 3: done (2026-12-18). MVP publish decision still open; Phase 0's live Vercel URL is still waiting on the user to import the repo in Vercel.
 
 ## Done
 - Starter: engine, request-lifecycle lesson
@@ -25,6 +25,12 @@ Phase 2: done (2026-12-18). MVP (Phases 0 to 2) complete; waiting on the user's 
   - Playground tab (`#/playground`): plugin-chain simulator with presets, sorted order, nesting levels, call trace, result and a di.xml preview; covered by the smoke test
   - The plugins lesson uses an invented `Vendor\Pricing\Calculator` example (labelled as such); real core code is shown for declarations and `BuiltinPlugin::aroundDispatch`
 
+- Phase 3 (2026-12-18):
+  - Lessons `service-contracts` (CMS blocks), `resource-models` (customer groups), `declarative-schema` (customer_group, Customer patches), `eav`
+  - `src/playground/eavSql.ts`: model of the EAV and Catalog collection SQL (main query + UNION ALL values query, store-aware joins); 7 hand-worked cases in `npm run validate`
+  - Playground v2: EAV explorer at `#/playground/eav` (store toggle, attribute select, filters, page size; SQL, items, value tables with the rows read); covered by the smoke test
+  - Code panel gained SQL highlighting
+
 ## Needs verification
 - (none) All Phase 1 lessons verified against the 2.4.7 tag; sources are listed in each lesson's header comment.
 
@@ -35,6 +41,7 @@ Phase 2: done (2026-12-18). MVP (Phases 0 to 2) complete; waiting on the user's 
   - Root route now opens `layered-architecture`
 
 ## Notes
+- Data-layer facts (2.4.7): CMS block/page resource models save through the EntityManager, not AbstractDb::save (use customer groups for the classic path); patch aliases are only recorded after apply(), registration checks the class name only; EAV sample attribute ids in eavSql.ts are illustrative.
 - Plugin order facts (2.4.7): missing sortOrder = PHP_INT_MIN (runs first); an around plugin nests every plugin sorted after it, while its own before/after stay at the outer level; observers have no sortOrder.
 - Course-wide accuracy facts worth reusing: the compiled DI config is used whenever `generated/metadata/global.php` exists, whatever the deploy mode; in production `pub/static.php` returns 404 unless on-demand static deploy is enabled.
 - Lessons must now provide `nodeIds` and `refs(state)` so validate can check node ids.

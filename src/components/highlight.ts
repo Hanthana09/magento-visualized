@@ -4,7 +4,7 @@ import type { CodeLang } from '../types';
 const THEME = 'vitesse-dark';
 
 /** PHTML is HTML with embedded PHP; Shiki's PHP grammar handles both. */
-const grammar: Record<CodeLang, string> = { php: 'php', phtml: 'php', xml: 'xml', js: 'javascript' };
+const grammar: Record<CodeLang, string> = { php: 'php', phtml: 'php', xml: 'xml', js: 'javascript', sql: 'sql' };
 
 let highlighter: Promise<HighlighterCore> | null = null;
 
@@ -17,7 +17,7 @@ function load(): Promise<HighlighterCore> {
     ]);
     return createHighlighterCore({
       themes: [import('@shikijs/themes/vitesse-dark')],
-      langs: [import('@shikijs/langs/php'), import('@shikijs/langs/xml'), import('@shikijs/langs/javascript')],
+      langs: [import('@shikijs/langs/php'), import('@shikijs/langs/xml'), import('@shikijs/langs/javascript'), import('@shikijs/langs/sql')],
       engine: createJavaScriptRegexEngine(),
     });
   })();

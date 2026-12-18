@@ -127,3 +127,23 @@ test('playground runs the plugin chain and reacts to edits', async ({ page }) =>
   await noHorizontalOverflow(page);
   expect(errors).toEqual([]);
 });
+
+test('EAV explorer builds SQL and reacts to store and filters', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#/playground/eav');
+  await expect(page.getByTestId('eav-items')).toHaveText('4');
+  await expect(page.getByTestId('eav-unions')).toHaveText('2'); // name (varchar) + status (int)
+  await expect(page.getByTestId('eav-joins')).toHaveText('0');
+
+  await page.getByRole('radio', { name: 'store view 1' }).check();
+  await expect(page.getByTestId('eav-result')).toContainText('Basic T-Shirt');
+
+  await page.getByRole('button', { name: '+ Add filter' }).click(); // status = first option ('1')
+  await expect(page.getByTestId('eav-joins')).toHaveText('2');
+  await expect(page.getByTestId('eav-items')).toHaveText('3'); // product 2 is disabled in store view 1
+
+  await page.getByRole('link', { name: 'Plugin chain' }).click();
+  await expect(page.getByTestId('pg-result')).toHaveText('113');
+  await noHorizontalOverflow(page);
+  expect(errors).toEqual([]);
+});

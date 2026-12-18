@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-export type CodeLang = 'php' | 'xml' | 'js' | 'phtml';
+export type CodeLang = 'php' | 'xml' | 'js' | 'phtml' | 'sql';
 
 export type CodeSnippet = {
   /** Shown in the panel header: a path, or a class name plus "(simplified)". */

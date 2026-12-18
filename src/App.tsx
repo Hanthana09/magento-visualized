@@ -2,7 +2,7 @@ import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Sidebar } from './components/Sidebar';
 import { LessonView } from './components/LessonView';
 import { PrimitivesGallery } from './components/PrimitivesGallery';
-import { Playground } from './playground/Playground';
+import { PlaygroundShell } from './playground/PlaygroundShell';
 import { useProgress } from './progress';
 
 export default function App() {
@@ -35,7 +35,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/layered-architecture/1" replace />} />
           <Route path="/dev/primitives" element={<PrimitivesGallery />} />
-          <Route path="/playground" element={<Playground />} />
+          <Route path="/playground/*" element={<PlaygroundShell />} />
           <Route path="/:lessonId/:step" element={<LessonView onComplete={markDone} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
