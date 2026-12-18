@@ -4,6 +4,9 @@ import { cliLifecycle } from './cliLifecycle';
 import { declarativeSchema } from './declarativeSchema';
 import { eav } from './eav';
 import { indexers } from './indexers';
+import { caching } from './caching';
+import { queuesCron } from './queuesCron';
+import { aclAdmin } from './aclAdmin';
 import { layoutXml } from './layoutXml';
 import { eventsObservers } from './eventsObservers';
 import { factoriesProxies } from './factoriesProxies';
@@ -49,4 +52,7 @@ export const lessons: Record<string, Lesson> = {
   [themesHyva.id]: themesHyva,
   [scopes.id]: scopes,
   [indexers.id]: indexers,
+  [caching.id]: caching,
+  [queuesCron.id]: queuesCron,
+  [aclAdmin.id]: aclAdmin,
 };

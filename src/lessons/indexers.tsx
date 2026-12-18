@@ -65,8 +65,8 @@ const flow = makeFlowScene<FlowState>({
       state: { x: 104, y: 200, w: 186, h: 46 },
       cl: { x: 296, y: 284, w: 186, h: 46 },
       cron: { x: 104, y: 284, w: 186, h: 46 },
-      indexer: { x: 104, y: 384, w: 186, h: 46 },
-      index: { x: 296, y: 384, w: 186, h: 46 },
+      indexer: { x: 96, y: 384, w: 172, h: 46 },
+      index: { x: 294, y: 384, w: 206, h: 46 },
     },
   },
 });

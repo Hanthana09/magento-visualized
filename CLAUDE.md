@@ -148,9 +148,9 @@ Exit: chapter 6 complete.
 
 - [x] `scopes`: websites, stores, store views, config scope resolution
 - [x] `indexers`: Update on Save vs Schedule, mview, changelog tables
-- [ ] `caching`: cache types and tags, full page cache, Varnish and ESI
-- [ ] `queues-cron`: message queues (consumers) and cron
-- [ ] `acl-admin`: admin routes, ACL, UI listings and forms
+- [x] `caching`: cache types and tags, full page cache, Varnish and ESI
+- [x] `queues-cron`: message queues (consumers) and cron
+- [x] `acl-admin`: admin routes, ACL, UI listings and forms
 
 Exit: chapter 7 complete.
 

@@ -6,7 +6,7 @@ Audience: developers coming from other stacks (Laravel, Symfony, Spring); skip P
 Name/domain: Magento Visualized (provisional)
 
 ## Current phase
-Phase 5: in progress (2026-12-18). Done: `scopes`, `indexers`. Left: `caching` (sources partly checked: cache.xml types, Product::getIdentities, PageCache LayoutPlugin X-Magento-Tags, Config BUILT_IN/VARNISH), `queues-cron`, `acl-admin`, then the phase gate. MVP publish decision and the Vercel import are still open.
+Phase 5: done (2026-12-18). Next: Phase 6 (commerce flows and capstones). Still open: MVP publish decision, Vercel import (live URL).
 
 ## Done
 - Starter: engine, request-lifecycle lesson
@@ -35,6 +35,11 @@ Phase 5: in progress (2026-12-18). Done: `scopes`, `indexers`. Left: `caching` (
   - Lessons `layout-xml`, `requirejs`, `ui-components`, `themes-hyva` (chapter 6 order changed to layout → RequireJS → UI Components → themes, since UI Components build on RequireJS)
   - Hyvä facts checked against the public github.com/hyva-themes repositories (OSL-3.0) on 2026-12-18; they are outside the pinned Magento version, so re-check them in the Phase 8 accuracy review
   - Playwright expect timeout raised to 10 s (intermittent timeouts with 20 local workers)
+
+- Phase 5 (2026-12-18):
+  - Lessons `scopes`, `indexers`, `caching`, `queues-cron`, `acl-admin`; chapter 7 complete
+  - Config precedence in `scopes` follows `systemConfigSourceAggregated` (config.xml 10, DB 100, app/etc 1000) plus the `EnvironmentPlaceholder` preprocessor for `CONFIG__…` variables
+  - `queues-cron` uses the Catalog mass attribute update (bulk operations) as its example; `acl-admin` uses CMS pages
 
 ## Needs verification
 - (none) All Phase 1 lessons verified against the 2.4.7 tag; sources are listed in each lesson's header comment.
