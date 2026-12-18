@@ -97,7 +97,7 @@ export const totalsCollectors: Lesson<FlowState> = {
       kind: 'Code',
       body: [
         "Modules register collectors in `etc/sales.xml` under the `quote` section's `totals` group, each with a `sort_order`. All files are merged and the collectors run from the lowest number up.",
-        'Core interleaves them across modules: Quote 100, Tax 200, SalesRule 300, Quote 350 (shipping), Tax 375 and 450, then Quote 550 for the grand total. Weee (fixed product taxes) slots in at 225 and 460.',
+        'Core interleaves them across modules: Quote 100, Tax 200, SalesRule 300 (discount), Quote 350 (shipping), Tax 375, SalesRule 400 (shipping discount), Tax 450, then Quote 550 for the grand total. Weee (fixed product taxes) slots in at 225 and 460.',
       ],
       scene: { active: ['subtotal', 'taxSubtotal', 'discount', 'shipping', 'tax', 'grand'] },
       code: {
@@ -190,7 +190,7 @@ $grandTotal = $this->priceRounder->roundPrice($total->getGrandTotal() + $totals,
       title: 'Adding your own fee',
       kind: 'Concept',
       body: [
-        'A custom fee (say, gift wrapping at sort order 400) needs a collector in `sales.xml`, a `collect()` that calls `_setAmount()`, a `fetch()` for display, and usually a JS component for the checkout summary.',
+        'A custom fee (say, gift wrapping at sort order 420, before tax) needs a collector in `sales.xml`, a `collect()` that calls `_setAmount()`, a `fetch()` for display, and usually a JS component for the checkout summary.',
         'The order does not rerun the quote collectors; it copies amounts from the quote. Copy your fee to order fields via `fieldset.xml` (or an observer), and add collectors to the `order_invoice` and `order_creditmemo` sections if it must be invoiced or refunded.',
       ],
       scene: { active: ['shipping', 'tax', 'grand', 'total'] },

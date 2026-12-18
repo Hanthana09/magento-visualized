@@ -8,6 +8,7 @@ import { useMediaQuery } from './useMediaQuery';
 import type { Step } from '../types';
 import { useProgress } from '../progress';
 import { quizzes } from '../exercises/quizzes';
+import { reportErrorUrl } from '../site';
 
 /** Autoplay dwell time: enough to read the step, within 5 to 14 seconds. */
 function dwellMs(step: Step<unknown>): number {
@@ -22,6 +23,7 @@ export function LessonView() {
   const lesson = lessons[lessonId];
   const compact = useMediaQuery('(max-width: 640px)');
   const [playing, setPlaying] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const total = lesson?.steps.length ?? 0;
   const parsed = parseInt(stepParam, 10);
@@ -49,6 +51,17 @@ export function LessonView() {
 
   // Stop autoplay when switching lessons.
   useEffect(() => setPlaying(false), [lessonId]);
+  useEffect(() => setCopied(false), [lessonId, stepNo]);
+
+  /** Copies the lesson's share page URL (/l/<id>/), which has its own link preview. */
+  const copyLink = useCallback(() => {
+    if (!lesson) return;
+    const url = `${window.location.origin}/l/${lesson.id}/${stepNo > 1 ? `?step=${stepNo}` : ''}`;
+    navigator.clipboard?.writeText(url).then(
+      () => setCopied(true),
+      () => window.prompt('Copy this link', url),
+    );
+  }, [lesson, stepNo]);
 
   // Autoplay only navigates; the scene still animates from the step's declared state.
   useEffect(() => {
@@ -104,14 +117,17 @@ export function LessonView() {
           <p>{lesson.summary}</p>
         </header>
         <div className="stage">
-          <div className={`scene-wrap ${compact ? 'compact' : ''}`}>
+          <figure className={`scene-wrap ${compact ? 'compact' : ''}`} aria-label={`Diagram for step ${stepNo}: ${step.title}`}>
             <Scene state={step.scene} compact={compact} />
-          </div>
+          </figure>
           {step.code && <CodePanel {...step.code} />}
         </div>
       </div>
 
-      <aside className="panel">
+      <aside className="panel" aria-label="Step">
+        <p className="sr-only" aria-live="polite">
+          Step {stepNo} of {total}: {step.title}
+        </p>
         <section className="card step-card">
           <div className="step-meta">
             <span>
@@ -136,6 +152,14 @@ export function LessonView() {
               <span>{step.stat.label}</span>
             </div>
           )}
+          <div className="step-links">
+            <button type="button" className="link-btn" onClick={copyLink}>
+              {copied ? 'Link copied ✓' : 'Copy link'}
+            </button>
+            <a href={reportErrorUrl(lesson.id, lesson.title, stepNo, step.title)} target="_blank" rel="noopener noreferrer">
+              Report an error
+            </a>
+          </div>
         </section>
 
         <section className="card learn-card">
@@ -164,18 +188,23 @@ export function LessonView() {
           </small>
           <strong>{lesson.title}</strong>
         </div>
-        <div className="pills">
+        <span className="step-count" aria-hidden="true">
+          {stepNo}/{total}
+        </span>
+        <nav className="pills" aria-label="Steps">
           {lesson.steps.map((s, i) => (
             <button
               key={s.title}
               className={`pill ${i + 1 === stepNo ? 'on' : ''}`}
               onClick={() => go(i + 1)}
               title={s.title}
+              aria-label={`Step ${i + 1}: ${s.title}`}
+              aria-current={i + 1 === stepNo ? 'step' : undefined}
             >
               {i + 1 === stepNo ? s.title : i + 1}
             </button>
           ))}
-        </div>
+        </nav>
         <div className="nav-buttons">
           <button
             className={`btn play ${playing ? 'on' : ''}`}
@@ -193,11 +222,11 @@ export function LessonView() {
               />
             )}
           </button>
-          <button className="btn" onClick={() => go(stepNo - 1)} disabled={stepNo === 1}>
-            ← Previous
+          <button className="btn" onClick={() => go(stepNo - 1)} disabled={stepNo === 1} aria-label="Previous step">
+            ← <span className="btn-text">Previous</span>
           </button>
-          <button className="btn primary" onClick={() => go(stepNo + 1)} disabled={stepNo === total}>
-            Next →
+          <button className="btn primary" onClick={() => go(stepNo + 1)} disabled={stepNo === total} aria-label="Next step">
+            <span className="btn-text">Next</span> →
           </button>
         </div>
       </footer>

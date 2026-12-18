@@ -1,0 +1,22 @@
+Course content license
+
+The lesson text, step text, scene designs, quizzes, glossary and cheat sheet
+(src/lessons/, src/exercises/quizzes.ts, src/reference/glossary.ts) and the
+images in public/ are licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+
+You may share and adapt them, also commercially, if you give appropriate
+credit ("Magento Visualized", with a link to the repository), indicate any
+changes, and license your adaptation under the same terms.
+
+Full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Exceptions
+
+- Code excerpts from Magento Open Source shown in lessons are short quotations
+  of files licensed by Adobe under OSL-3.0 / AFL-3.0; they remain under those
+  licenses. Excerpts from Hyvä repositories remain under OSL-3.0.
+- Adobe, Magento and Adobe Commerce are either registered trademarks or
+  trademarks of Adobe in the United States and/or other countries. This project
+  is not authorized, endorsed or sponsored by Adobe, publisher of Magento. No
+  trademark rights are granted by either license.

@@ -73,10 +73,10 @@ export function SearchPalette() {
 
   return (
     <>
-      <button className="search-btn" onClick={() => setOpen(true)} aria-label="Search (Ctrl+K)">
+      <button className="search-btn" onClick={() => setOpen(true)} aria-keyshortcuts="Control+K Meta+K">
         <span aria-hidden="true">⌕</span>
         <span className="search-label">Search</span>
-        <kbd>Ctrl K</kbd>
+        <kbd aria-hidden="true">Ctrl K</kbd>
       </button>
       <Command.Dialog open={open} onOpenChange={setOpen} label="Search lessons, steps and glossary" className="cmdk" filter={score}>
         <Command.Input placeholder="Search lessons, steps and terms…" />

@@ -146,7 +146,7 @@ export function EavExplorer() {
               <span>Collection items</span>
               <span>what each product&apos;s getData() holds</span>
             </div>
-            <div className="pg-table-wrap">
+            <div className="pg-table-wrap" tabIndex={0} role="region" aria-label="Items loaded">
               <table className="pg-table" data-testid="eav-result">
                 <thead>
                   <tr>
@@ -176,7 +176,7 @@ export function EavExplorer() {
               <span>highlighted rows were read by query 2</span>
             </div>
             {valueTables.map((t) => (
-              <div key={t} className="pg-table-wrap">
+              <div key={t} className="pg-table-wrap" tabIndex={0} role="region" aria-label={`Rows read from ${t}`}>
                 <div className="pg-table-title">{t}</div>
                 <table className="pg-table">
                   <thead>

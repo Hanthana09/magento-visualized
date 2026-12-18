@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json && vite build",
+    "build": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json && vite build && tsx scripts/share-pages.ts",
     "preview": "vite preview",
     "validate": "tsx scripts/validate.ts",
-    "test:smoke": "playwright test"
+    "test:smoke": "playwright test",
+    "og-image": "tsx scripts/og-image.ts",
+    "check:source": "tsx scripts/check-source.ts"
   },
   "dependencies": {
     "cmdk": "^1.1.1",
@@ -19,6 +21,7 @@
     "shiki": "^4.6.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^18.3.12",

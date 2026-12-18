@@ -3,10 +3,12 @@
 Pinned version: 2.4.7 (decided 2026-12-18). Verify against the official tag: `git clone --depth 1 --branch 2.4.7 --filter=blob:none --sparse https://github.com/magento/magento2.git` (the local m2-community install is 2.4.9, so don't use it as the source of truth)
 Repo visibility: private until the MVP (decided 2026-12-18)
 Audience: developers coming from other stacks (Laravel, Symfony, Spring); skip PHP and web basics (decided 2026-12-18)
-Name/domain: Magento Visualized (provisional)
+Name/domain: Magento Visualized (provisional; see "Trademark" below before launch)
+License: MIT for code, CC BY-SA 4.0 for content (Phase 8 default, 2026-12-18; change before launch if you prefer)
+Analytics: none (Phase 8 default, 2026-12-18)
 
 ## Current phase
-Phase 7: done (2026-12-18). Next: Phase 8 (polish and launch). Still open: MVP publish decision, Vercel import (live URL).
+Phase 8: done except the launch itself (2026-12-18). Launch needs: a name decision (trademark), the publish decision, the Vercel import (live URL), and making the repo public (the "Report an error" issue links need that).
 
 ## Done
 - Starter: engine, request-lifecycle lesson
@@ -55,6 +57,18 @@ Phase 7: done (2026-12-18). Next: Phase 8 (polish and launch). Still open: MVP p
   - `npm run validate` checks quizzes (counts, answers, steps) and the glossary (slugs, lessons, steps, and that every match string occurs in lesson text)
   - Quiz answers and glossary definitions restate lesson text that was verified in earlier phases; include them in the Phase 8 accuracy review
 
+- Phase 8 (2026-12-18):
+  - Accessibility: skip link, visible focus ring, `aria-current` step pills, a live region announcing "Step n of N: title", labelled scene figures, focusable scroll areas, quiz focus moves to the explanation. Contrast fixes: line numbers, dimmed code lines (now plain grey instead of faded colours), EAV type labels. `tests/a11y.spec.ts` runs axe (WCAG 2.1 A/AA) on lessons, both playgrounds, exercises and reference at all three widths
+  - Reduced motion: primitives use `duration: 0` under `prefers-reduced-motion`, plus a CSS catch-all; a test asserts no running animations after stepping
+  - Mobile: course menu drawer (☰) below 1000 px with focus handling and Escape, `n/N` step counter, icon-only Previous/Next at ≤ 640 px; Playwright now runs desktop, 768 px (tablet) and 390 px (mobile). Fixed: sidebar only highlighted the current lesson on step 1
+  - SEO and sharing: page titles per route; `scripts/share-pages.ts` writes `/l/<lesson>/` landing pages (title, summary, learn list, steps, Open Graph tags) plus `sitemap.xml` and `robots.txt`; `?step=N` jumps into that step. "Copy link" on each step copies the share URL. `public/og.png` (from `npm run og-image`) and a favicon. Absolute URLs need `SITE_URL` (Vercel: falls back to `VERCEL_PROJECT_PRODUCTION_URL`)
+  - Smoke tests now run against the production build (`vite preview`), which removed load timeouts and covers the share pages; local workers capped at 8
+  - "Report an error" link per step: pre-filled GitHub issue (lesson, step, link, pinned version, label `content-error`)
+  - Accuracy review: `npm run check:source` (needs `MAGENTO_SRC`) checks every class, method, module, path, CLI command and code identifier in lessons, code panels, quizzes, glossary and cheat sheet against the 2.4.7 checkout; its 29 remaining hits were each checked by hand (virtual types, runtime-built names such as `at_*`, `*_cl`, `cat_p_42`, invented example names). Every lesson's step text, all 90 quiz answers and all 53 glossary terms were re-read, and doubtful claims re-checked in source. Hyvä claims re-checked against the public repos (Tailwind 4, no parent theme, `initQtyField`, `private-content.phtml` → `customer/section/load`)
+  - Fixes from the review: totals-collectors omitted SalesRule `shipping_discount` (400) and used 400 for its invented fee (now 420); `app:config:dump` also writes sensitive and environment values to `env.php` (scopes lesson, cheat sheet); resource model glossary said load runs in a transaction (only save and delete do); a quiz explanation covered only Varnish, now the built-in cache too
+  - Docs: `LICENSE` (MIT), `LICENSE-CONTENT` (CC BY-SA 4.0, with exceptions for quoted Magento and Hyvä code), README rewritten, `docs/launch-post.md` draft
+  - Trademark: see Notes
+
 ## Needs verification
 - (none) All Phase 1 lessons verified against the 2.4.7 tag; sources are listed in each lesson's header comment.
 
@@ -65,6 +79,8 @@ Phase 7: done (2026-12-18). Next: Phase 8 (polish and launch). Still open: MVP p
   - Root route now opens `layered-architecture`
 
 ## Notes
+- Trademark (checked 2026-12-18 against adobe.com/legal/permissions/trademarks.html and the linked guidelines and trademark-list PDFs): "Magento" and "Magento Open Source" are on Adobe's trademark list. The general rules forbid an Adobe mark in a product, service or domain name. The rules for publications and training material allow the mark in a title if it is no more prominent than the rest of the title, if the site carries an all-caps "NOT AUTHORIZED, ENDORSED OR SPONSORED BY ADOBE" statement and the trademark attribution (both now in the sidebar, share pages, README and LICENSE-CONTENT), and if the site uses no Adobe logos. A domain containing "magento" needs Adobe's written permission. Before going public, decide: keep the name and ask Adobe for permission, or rename (for example "Visualized Commerce: Magento 2 architecture, animated") and use a domain without the mark. The orange "M" tile logo may be read as resembling Magento's logo; consider changing it.
+- The main JS chunk is about 660 kB (all lessons in one bundle). Fine for now; lazy-loading lessons would help on slow mobile connections.
 - Data-layer facts (2.4.7): CMS block/page resource models save through the EntityManager, not AbstractDb::save (use customer groups for the classic path); patch aliases are only recorded after apply(), registration checks the class name only; EAV sample attribute ids in eavSql.ts are illustrative.
 - Plugin order facts (2.4.7): missing sortOrder = PHP_INT_MIN (runs first); an around plugin nests every plugin sorted after it, while its own before/after stay at the outer level; observers have no sortOrder.
 - Course-wide accuracy facts worth reusing: the compiled DI config is used whenever `generated/metadata/global.php` exists, whatever the deploy mode; in production `pub/static.php` returns 404 unless on-demand static deploy is enabled.

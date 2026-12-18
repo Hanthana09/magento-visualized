@@ -35,7 +35,7 @@ export const glossary: GlossaryTerm[] = [
   { slug: 'service-contract', term: 'Service contract', def: 'The @api interfaces in a module\'s Api/ and Api/Data/ folders that other modules and the Web API depend on.', lesson: 'service-contracts', step: 1, match: ['service contract'] },
   { slug: 'repository', term: 'Repository', def: 'The front door for one entity: getById, getList, save, delete. Hides models, resource models and SQL.', lesson: 'service-contracts', step: 4, match: ['repository'] },
   { slug: 'search-criteria', term: 'SearchCriteria', def: 'A description of a query: filter groups (AND between groups, OR inside one), sort orders and a page.', lesson: 'service-contracts', step: 6, match: ['SearchCriteria'] },
-  { slug: 'resource-model', term: 'Resource model', def: 'The class that maps a model to its table and performs load, save and delete inside a transaction.', lesson: 'resource-models', step: 3, match: ['resource model'] },
+  { slug: 'resource-model', term: 'Resource model', def: 'The class that maps a model to its table and performs load, save and delete; save and delete run inside a transaction.', lesson: 'resource-models', step: 3, match: ['resource model'] },
   { slug: 'collection', term: 'Collection', def: 'A lazy SELECT over many rows that yields models; the query runs on first use.', lesson: 'resource-models', step: 6, match: ['collection'] },
   { slug: 'db-schema', term: 'db_schema.xml', def: 'Declares the desired state of a module\'s tables; setup:upgrade diffs and applies it.', lesson: 'declarative-schema', step: 1, match: ['db_schema.xml', 'etc/db_schema.xml'] },
   { slug: 'patch', term: 'Data and schema patch', def: 'A class in Setup/Patch/ whose apply() runs once; its name is recorded in patch_list.', lesson: 'declarative-schema', step: 6, match: ['data patch', 'schema patch', 'patch_list'] },
@@ -125,7 +125,7 @@ export const cheatSheet: { group: string; rows: CheatRow[] }[] = [
       { name: 'cache:clean / cache:flush', what: 'Clean types / empty storage', lesson: 'caching' },
       { name: 'cron:run / cron:install', what: 'Run due jobs / add the crontab line', lesson: 'queues-cron' },
       { name: 'queue:consumers:start', what: 'Run a consumer', lesson: 'queues-cron' },
-      { name: 'app:config:dump', what: 'Write DB config to config.php', lesson: 'scopes' },
+      { name: 'app:config:dump', what: 'Write DB config to config.php (sensitive and environment values to env.php)', lesson: 'scopes' },
     ],
   },
 ];

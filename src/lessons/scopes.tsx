@@ -12,7 +12,8 @@
 //   app/code/Magento/Customer/Model/Config/Share.php + etc/config.xml (account_share scope 1 = per website)
 //   app/code/Magento/Directory/etc/adminhtml/system.xml (base currency: showInDefault, showInWebsite only)
 //   app/code/Magento/Catalog/Helper/Data.php (catalog/price/scope: global or website)
-//   app/code/Magento/Deploy/Console/Command/App/ApplicationDumpCommand.php (app:config:dump)
+//   app/code/Magento/Deploy/Console/Command/App/ApplicationDumpCommand.php (app:config:dump), Config/etc/di.xml
+//     (system_env source → ConfigFilePool::APP_ENV, so sensitive and environment values go to env.php)
 import type { Lesson } from '../types';
 import { Table } from '../scene/primitives';
 import { makeFlowScene, type FlowState } from '../scene/flow';
@@ -191,7 +192,7 @@ export const scopes: Lesson<ScopeState> = {
       kind: 'Concept',
       body: [
         "Values are layered: module `config.xml` defaults, then `core_config_data`, then the `system` section of `app/etc/config.php` and `env.php`, then `CONFIG__…` environment variables such as `CONFIG__DEFAULT__GENERAL__LOCALE__CODE`.",
-        '`bin/magento app:config:dump` writes database values into `config.php`, so they can be versioned and deployed with the code.',
+        '`bin/magento app:config:dump` writes database values into `config.php`, so they can be versioned and deployed with the code. Sensitive and environment-specific values go to `env.php` instead.',
       ],
       scene: { active: ['global', 'result'], rows: ['r1', 'r3'] },
       learn: 4,

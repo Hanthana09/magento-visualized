@@ -1,4 +1,12 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, type Transition } from 'framer-motion';
+
+/**
+ * With prefers-reduced-motion, every scene change is instant: the scene jumps
+ * straight to the step's end state (framer's reducedMotion="user" alone still fades).
+ */
+function useMotion(t: Transition): Transition {
+  return useReducedMotion() ? { duration: 0 } : t;
+}
 
 export type NodeDef = {
   id: string;
@@ -19,12 +27,13 @@ export type NodeStatus = 'idle' | 'active' | 'match' | 'miss';
 
 export function SceneNode({ node, status }: { node: NodeDef; status: NodeStatus }) {
   const { w, h } = size(node);
+  const transition = useMotion({ duration: 0.35 });
   return (
     <motion.g
       className={`node ${status}`}
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: status === 'miss' ? 0.45 : 1, y: 0 }}
-      transition={{ duration: 0.35 }}
+      transition={transition}
     >
       <rect x={node.x - w / 2} y={node.y - h / 2} width={w} height={h} rx={10} />
       <text x={node.x} y={node.y - (node.sub ? 4 : -4)} className="node-label" textAnchor="middle">
@@ -69,11 +78,12 @@ export function Edge({ from, to, active }: { from: NodeDef; to: NodeDef; active:
 
 /** The "request" token that travels between nodes. */
 export function Packet({ at, label }: { at: NodeDef; label?: string }) {
+  const transition = useMotion({ type: 'spring', stiffness: 90, damping: 16 });
   return (
     <motion.g
       initial={false}
       animate={{ x: at.x, y: at.y - size(at).h / 2 - 2 }}
-      transition={{ type: 'spring', stiffness: 90, damping: 16 }}
+      transition={transition}
     >
       <circle r={9} className="packet-glow" />
       <circle r={5} className="packet" />
@@ -156,12 +166,13 @@ export function Callout({
     x: Math.min(Math.max(to.x, x), x + w),
     y: Math.min(Math.max(to.y, y), y + h),
   };
+  const transition = useMotion({ duration: 0.3 });
   return (
     <motion.g
       className="callout"
       initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.3 }}
+      transition={transition}
       style={{ transformOrigin: `${x + w / 2}px ${y + h / 2}px` }}
     >
       {to && from && (
@@ -214,6 +225,7 @@ export function Stack({
   title?: string;
   frames: StackFrame[];
 }) {
+  const transition = useMotion({ duration: 0.3 });
   return (
     <g className="stack">
       <line x1={x - 6} y1={y + 4} x2={x + w + 6} y2={y + 4} className="stack-base" />
@@ -232,7 +244,7 @@ export function Stack({
               initial={{ opacity: 0, y: -24 }}
               animate={{ opacity: f.status === 'miss' ? 0.45 : 1, y: 0 }}
               exit={{ opacity: 0, y: -24 }}
-              transition={{ duration: 0.3 }}
+              transition={transition}
             >
               <rect x={x} y={fy} width={w} height={frameH} rx={8} />
               <text x={x + 12} y={fy + (f.sub ? frameH / 2 - 3 : frameH / 2 + 5)} className="node-label">
@@ -281,6 +293,7 @@ export function Table({
   rows: TableRow[];
   rowH?: number;
 }) {
+  const transition = useMotion({ duration: 0.3 });
   const w = widths.reduce((a, b) => a + b, 0);
   const colX = widths.map((_, i) => x + widths.slice(0, i).reduce((a, b) => a + b, 0));
   const top = title ? y + 20 : y;
@@ -307,7 +320,7 @@ export function Table({
               initial={{ opacity: 0 }}
               animate={{ opacity: r.status === 'miss' ? 0.45 : 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={transition}
             >
               <rect x={x + 1} y={ry} width={w - 2} height={rowH} />
               {r.cells.map((c, ci) => (

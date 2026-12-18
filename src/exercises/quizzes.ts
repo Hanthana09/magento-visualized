@@ -686,7 +686,7 @@ export const quizzes: Record<string, Question[]> = {
       q: 'On a cache hit, how much of Magento\'s routing runs?',
       options: ['All of it', 'None: the stored HTML is returned', 'Only the URL rewrite router', 'Only the controller'],
       answer: 1,
-      why: 'With Varnish, a hit never reaches Magento\'s routing.',
+      why: 'With Varnish a hit never reaches Magento. With the built-in cache, BuiltinPlugin::aroundDispatch() returns the stored page without calling $proceed, so no router runs.',
       step: 2,
     },
     {

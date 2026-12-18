@@ -29,7 +29,8 @@ export function CodePanel({ file, lang, snippet, focus = [] }: CodeSnippet) {
         <span>{file}</span>
         <span className="code-lang">{lang}</span>
       </div>
-      <pre>
+      {/* Focusable so keyboard users can scroll long lines. */}
+      <pre tabIndex={0} aria-label={`Code: ${file}`}>
         {lines.map((line, i) => {
           const focused = focus.includes(i + 1);
           const cls = hasFocus ? (focused ? 'code-line focus' : 'code-line dim') : 'code-line';

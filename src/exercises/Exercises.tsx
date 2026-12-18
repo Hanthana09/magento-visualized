@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { curriculum } from '../curriculum';
 import { lessons } from '../lessons';
@@ -140,6 +140,14 @@ function QuestionCard({
   onPick: (i: number) => void;
 }) {
   const answered = picked !== null;
+  const why = useRef<HTMLParagraphElement>(null);
+  const wasAnswered = useRef(answered);
+  // Focus the explanation when this question is answered: the option buttons become
+  // disabled, so focus would otherwise drop to the page.
+  useEffect(() => {
+    if (answered && !wasAnswered.current) why.current?.focus();
+    wasAnswered.current = answered;
+  }, [answered]);
   return (
     <li className="card question">
       <p className="q">
@@ -151,12 +159,14 @@ function QuestionCard({
           return (
             <button key={o} className={`option ${state}`} disabled={answered} onClick={() => onPick(i)}>
               {o}
+              {answered && i === q.answer && <span className="sr-only"> (correct answer)</span>}
+              {answered && i === picked && i !== q.answer && <span className="sr-only"> (your answer)</span>}
             </button>
           );
         })}
       </div>
       {answered && (
-        <p className={`why ${picked === q.answer ? 'right' : 'wrong'}`}>
+        <p className={`why ${picked === q.answer ? 'right' : 'wrong'}`} tabIndex={-1} ref={why}>
           <strong>{picked === q.answer ? 'Correct.' : 'Not quite.'}</strong> {q.why}{' '}
           <Link to={`/${lessonId}/${q.step}`}>Review step {q.step} →</Link>
         </p>

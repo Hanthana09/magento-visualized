@@ -211,3 +211,51 @@ test('"/" resumes at the last lesson and step visited', async ({ page }) => {
   await page.goto('/#/');
   await expect(page).toHaveURL(/#\/caching\/3$/);
 });
+
+test('page titles follow the route', async ({ page }) => {
+  await page.goto('/#/plugins/2');
+  await expect(page).toHaveTitle(/^Plugins.*\(step 2\) · Magento Visualized$/);
+  await page.goto('/#/reference');
+  await expect(page).toHaveTitle('Reference · Magento Visualized');
+});
+
+test('each step links to a pre-filled GitHub issue', async ({ page }) => {
+  await page.goto('/#/caching/2');
+  const href = await page.getByRole('link', { name: 'Report an error' }).getAttribute('href');
+  const url = new URL(href ?? '');
+  expect(url.pathname).toMatch(/\/issues\/new$/);
+  expect(url.searchParams.get('title')).toContain('step 2');
+  expect(url.searchParams.get('body')).toContain('#/caching/2');
+});
+
+test('below 1000 px the course menu opens as a drawer and navigates', async ({ page }, info) => {
+  test.skip(info.project.name === 'desktop', 'the sidebar is always visible on desktop');
+  await page.goto('/#/areas/1');
+  const menu = page.getByRole('button', { name: 'Course menu' });
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#course-menu')).toBeHidden();
+  await menu.click();
+  await expect(page.locator('#course-menu')).toBeVisible();
+  await noHorizontalOverflow(page);
+  await page.locator('#course-menu').getByRole('link', { name: /Cache Types/ }).click();
+  await expect(page).toHaveURL(/#\/caching\/1$/);
+  await expect(page.locator('#course-menu')).toBeHidden();
+  await menu.click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#course-menu')).toBeHidden();
+  await expect(menu).toBeFocused();
+});
+
+test('static share pages describe each lesson and open the app', async ({ page, request }) => {
+  const html = await (await request.get('/l/plugins/')).text();
+  expect(html).toContain('<title>Plugins (Interceptors) · Magento Visualized</title>');
+  expect(html).toContain('property="og:title"');
+  await page.goto('/l/plugins/');
+  await expect(page.locator('h1')).toHaveText('Plugins (Interceptors)');
+  await page.getByRole('link', { name: /Start the animated lesson/ }).click();
+  await expect(page).toHaveURL(/#\/plugins\/1$/);
+  // A link copied from a step opens that step.
+  await page.goto('/l/caching/?step=3');
+  await expect(page).toHaveURL(/#\/caching\/3$/);
+  await expect(page.locator('.step-meta').first()).toContainText('Step 3 of');
+});

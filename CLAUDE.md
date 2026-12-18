@@ -175,11 +175,11 @@ Exit: all four top tabs work.
 
 ### Phase 8: Polish and launch (3 to 4 days)
 
-- [ ] Accessibility: keyboard, contrast, reduced-motion fallback (static end-state per step).
-- [ ] Mobile pass at 390 px and 768 px.
-- [ ] SEO and share metadata per lesson; optional privacy-friendly analytics.
-- [ ] Full accuracy review of every lesson against the pinned version; "report an error" link.
-- [ ] License, repository docs, launch post draft.
+- [x] Accessibility: keyboard, contrast, reduced-motion fallback (static end-state per step).
+- [x] Mobile pass at 390 px and 768 px.
+- [x] SEO and share metadata per lesson; optional privacy-friendly analytics.
+- [x] Full accuracy review of every lesson against the pinned version; "report an error" link.
+- [x] License, repository docs, launch post draft.
 
 Exit: public launch. Check Adobe's trademark policy on the name before going public.
 

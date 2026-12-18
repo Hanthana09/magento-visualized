@@ -1,16 +1,19 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { curriculum } from '../curriculum';
 import { lessons } from '../lessons';
 import { useProgress } from '../progress';
+import { SITE } from '../site';
 
 export function Sidebar() {
   const { completed, last, quiz } = useProgress();
   const total = curriculum.reduce((n, c) => n + c.lessons.length, 0);
   const done = curriculum.flatMap((c) => c.lessons).filter((l) => completed.includes(l.id)).length;
   const resume = last && lessons[last.lesson] ? last : null;
+  // Current on every step of the lesson, not only on /<id>/1 (which is all NavLink would match).
+  const currentId = useLocation().pathname.split('/')[1];
 
   return (
-    <aside className="sidebar">
+    <aside className="sidebar" id="course-menu" aria-label="Course">
       <div className="sidebar-title">
         Course <span>{total} lessons</span>
       </div>
@@ -57,10 +60,11 @@ export function Sidebar() {
                   );
                 }
                 return (
-                  <NavLink
+                  <Link
                     key={l.id}
                     to={`/${l.id}/1`}
-                    className={({ isActive }) => `lesson-link ${isActive ? 'current' : ''}`}
+                    className={`lesson-link ${l.id === currentId ? 'current' : ''}`}
+                    aria-current={l.id === currentId ? 'page' : undefined}
                   >
                     <span className={`dot ${isDone ? 'done' : ''}`} />
                     {l.title}
@@ -69,7 +73,7 @@ export function Sidebar() {
                         {q.score}/{q.total}
                       </em>
                     )}
-                  </NavLink>
+                  </Link>
                 );
               })}
             </div>
@@ -83,6 +87,13 @@ export function Sidebar() {
         <div className="progress-bar">
           <div style={{ width: `${(done / total) * 100}%` }} />
         </div>
+        <p className="legal">
+          Independent course, checked against Magento Open Source {SITE.magentoVersion}. {SITE.disclaimer}{' '}
+          {SITE.attribution}{' '}
+          <a href={SITE.repo} target="_blank" rel="noopener noreferrer">
+            Source and license
+          </a>
+        </p>
       </div>
     </aside>
   );

@@ -269,7 +269,7 @@ export function PluginChainTool() {
               <span>di.xml</span>
               <span>what you would declare</span>
             </div>
-            <pre className="pg-xml">
+            <pre className="pg-xml" tabIndex={0} aria-label="Generated di.xml">
               {`<type name="Vendor\\Pricing\\Calculator">\n${named
                 .map(
                   (p) =>
