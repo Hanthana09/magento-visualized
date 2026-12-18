@@ -96,7 +96,7 @@ function lessonPage(id: string, chapter: string): string {
       <ol>
         ${l.steps.map((s, i) => `<li><a href="/#/${id}/${i + 1}">${inline(s.title)}</a></li>`).join('\n        ')}
       </ol>
-      <footer>Checked against Magento Open Source ${SITE.magentoVersion}.<br />${SITE.disclaimer}<br />${SITE.attribution}</footer>
+      <footer>Built by ${SITE.author}.<br />Checked against Magento Open Source ${SITE.magentoVersion}.<br />${SITE.disclaimer}<br />${SITE.attribution}</footer>
     </main>
   </body>
 </html>

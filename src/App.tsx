@@ -85,6 +85,7 @@ export default function App() {
           <div>
             <strong>{SITE.name}</strong>
             <small>{SITE.tagline}</small>
+            <small className="brand-author">{SITE.author}</small>
           </div>
         </div>
         <nav className="tabs" aria-label="Sections">

@@ -7,6 +7,8 @@ export const SITE = {
   /** Every lesson is checked against this Magento Open Source tag. */
   magentoVersion: '2.4.7',
   repo: 'https://github.com/Hanthana09/magento-visualized',
+  /** Shown in the sidebar footer and on share pages. */
+  author: 'Namal Dissanayake, Senior Software Engineer',
   /** Wording from Adobe's trademark guidelines for training publications. */
   disclaimer: 'THIS SITE IS NOT AUTHORIZED, ENDORSED OR SPONSORED BY ADOBE, PUBLISHER OF MAGENTO.',
   attribution:

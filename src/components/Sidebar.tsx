@@ -88,6 +88,7 @@ export function Sidebar() {
           <div style={{ width: `${(done / total) * 100}%` }} />
         </div>
         <p className="legal">
+          <span className="author">Built by {SITE.author}.</span>{' '}
           Independent course, checked against Magento Open Source {SITE.magentoVersion}. {SITE.disclaimer}{' '}
           {SITE.attribution}{' '}
           <a href={SITE.repo} target="_blank" rel="noopener noreferrer">
