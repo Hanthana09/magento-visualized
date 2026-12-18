@@ -6,7 +6,7 @@ export const SITE = {
     'Animated, step-by-step lessons on Magento 2 / Adobe Commerce architecture: request flow, DI, plugins, data layer, frontend, caching and checkout.',
   /** Every lesson is checked against this Magento Open Source tag. */
   magentoVersion: '2.4.7',
-  repo: 'https://github.com/pharama09/magento-visualized',
+  repo: 'https://github.com/Hanthana09/magento-visualized',
   /** Wording from Adobe's trademark guidelines for training publications. */
   disclaimer: 'THIS SITE IS NOT AUTHORIZED, ENDORSED OR SPONSORED BY ADOBE, PUBLISHER OF MAGENTO.',
   attribution:

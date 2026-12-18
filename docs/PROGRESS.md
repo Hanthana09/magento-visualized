@@ -1,14 +1,14 @@
 # Progress
 
 Pinned version: 2.4.7 (decided 2026-12-18). Verify against the official tag: `git clone --depth 1 --branch 2.4.7 --filter=blob:none --sparse https://github.com/magento/magento2.git` (the local m2-community install is 2.4.9, so don't use it as the source of truth)
-Repo visibility: private until the MVP (decided 2026-12-18)
+Repo visibility: private until the MVP (decided 2026-12-18); found public on 2026-12-18 as Hanthana09/magento-visualized
 Audience: developers coming from other stacks (Laravel, Symfony, Spring); skip PHP and web basics (decided 2026-12-18)
 Name/domain: Magento Visualized (provisional; see "Trademark" below before launch)
 License: MIT for code, CC BY-SA 4.0 for content (Phase 8 default, 2026-12-18; change before launch if you prefer)
 Analytics: none (Phase 8 default, 2026-12-18)
 
 ## Current phase
-Phase 8: done except the launch itself (2026-12-18). Launch needs: a name decision (trademark), the publish decision, the Vercel import (live URL), and making the repo public (the "Report an error" issue links need that).
+Phase 8: done except the launch itself (2026-12-18). Launch needs: a name decision (trademark), the publish decision, the Vercel import (live URL). The repo is already public (Hanthana09/magento-visualized).
 
 ## Done
 - Starter: engine, request-lifecycle lesson
