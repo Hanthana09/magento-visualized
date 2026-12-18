@@ -56,8 +56,8 @@ export const curriculum: CurriculumChapter[] = [
     title: '06. Frontend',
     lessons: [
       { id: 'layout-xml', title: 'Layout XML, Blocks & Templates' },
-      { id: 'ui-components', title: 'UI Components & Knockout' },
       { id: 'requirejs', title: 'RequireJS & Static Content' },
+      { id: 'ui-components', title: 'UI Components & Knockout' },
       { id: 'themes-hyva', title: 'Theme Fallback & Hyvä' },
     ],
   },

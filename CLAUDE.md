@@ -137,10 +137,10 @@ Exit: chapter 5 complete.
 
 ### Phase 4: Frontend (4 to 5 days)
 
-- [ ] `layout-xml`: layout XML, blocks, templates (PHTML)
-- [ ] `ui-components`: UI Components and Knockout (XML to JSON to KO)
-- [ ] `requirejs`: RequireJS, `requirejs-config.js`, static content
-- [ ] `themes-hyva`: theme fallback; Hyvä (Alpine, Tailwind) compared with Luma
+- [x] `layout-xml`: layout XML, blocks, templates (PHTML)
+- [x] `ui-components`: UI Components and Knockout (XML to JSON to KO)
+- [x] `requirejs`: RequireJS, `requirejs-config.js`, static content
+- [x] `themes-hyva`: theme fallback; Hyvä (Alpine, Tailwind) compared with Luma
 
 Exit: chapter 6 complete.
 

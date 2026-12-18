@@ -3,16 +3,20 @@ import { areas } from './areas';
 import { cliLifecycle } from './cliLifecycle';
 import { declarativeSchema } from './declarativeSchema';
 import { eav } from './eav';
+import { layoutXml } from './layoutXml';
 import { eventsObservers } from './eventsObservers';
 import { factoriesProxies } from './factoriesProxies';
 import { layeredArchitecture } from './layeredArchitecture';
 import { moduleAnatomy } from './moduleAnatomy';
 import { objectManager } from './objectManager';
 import { pluginVsObserver } from './pluginVsObserver';
+import { requirejs } from './requirejs';
 import { plugins } from './plugins';
 import { preferencesVirtualTypes } from './preferencesVirtualTypes';
 import { resourceModels } from './resourceModels';
 import { serviceContracts } from './serviceContracts';
+import { themesHyva } from './themesHyva';
+import { uiComponents } from './uiComponents';
 import { requestLifecycle } from './requestLifecycle';
 import { webapiGraphql } from './webapiGraphql';
 
@@ -37,4 +41,8 @@ export const lessons: Record<string, Lesson> = {
   [resourceModels.id]: resourceModels,
   [declarativeSchema.id]: declarativeSchema,
   [eav.id]: eav,
+  [layoutXml.id]: layoutXml,
+  [requirejs.id]: requirejs,
+  [uiComponents.id]: uiComponents,
+  [themesHyva.id]: themesHyva,
 };

@@ -6,7 +6,7 @@ Audience: developers coming from other stacks (Laravel, Symfony, Spring); skip P
 Name/domain: Magento Visualized (provisional)
 
 ## Current phase
-Phase 3: done (2026-12-18). MVP publish decision still open; Phase 0's live Vercel URL is still waiting on the user to import the repo in Vercel.
+Phase 4: done (2026-12-18). MVP publish decision still open; Phase 0's live Vercel URL is still waiting on the user to import the repo in Vercel.
 
 ## Done
 - Starter: engine, request-lifecycle lesson
@@ -30,6 +30,11 @@ Phase 3: done (2026-12-18). MVP publish decision still open; Phase 0's live Verc
   - `src/playground/eavSql.ts`: model of the EAV and Catalog collection SQL (main query + UNION ALL values query, store-aware joins); 7 hand-worked cases in `npm run validate`
   - Playground v2: EAV explorer at `#/playground/eav` (store toggle, attribute select, filters, page size; SQL, items, value tables with the rows read); covered by the smoke test
   - Code panel gained SQL highlighting
+
+- Phase 4 (2026-12-18):
+  - Lessons `layout-xml`, `requirejs`, `ui-components`, `themes-hyva` (chapter 6 order changed to layout → RequireJS → UI Components → themes, since UI Components build on RequireJS)
+  - Hyvä facts checked against the public github.com/hyva-themes repositories (OSL-3.0) on 2026-12-18; they are outside the pinned Magento version, so re-check them in the Phase 8 accuracy review
+  - Playwright expect timeout raised to 10 s (intermittent timeouts with 20 local workers)
 
 ## Needs verification
 - (none) All Phase 1 lessons verified against the 2.4.7 tag; sources are listed in each lesson's header comment.
