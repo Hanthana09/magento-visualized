@@ -108,3 +108,21 @@ test('primitives gallery renders', async ({ page }) => {
   await expect(page.locator('.callout')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
+
+test('playground runs the plugin chain and reacts to edits', async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto('/#/playground');
+  const result = page.getByTestId('pg-result');
+  await expect(result).toHaveText('113'); // lesson example: (100 − 10) × 1.2 + 5
+  await expect(page.getByTestId('pg-trace').locator('li')).toHaveCount(5);
+
+  await page.getByRole('checkbox', { name: 'calls $proceed' }).uncheck();
+  await expect(result).toHaveText('0'); // Logger now returns without calling $proceed
+
+  await page.getByLabel('Load a preset').selectOption({ label: 'No sortOrder runs first' });
+  await expect(result).toHaveText('245'); // (100 × 1.2) × 2 + 5
+  await page.getByRole('button', { name: '+ Add plugin' }).click();
+  await expect(page.locator('.pg-plugin')).toHaveCount(3);
+  await noHorizontalOverflow(page);
+  expect(errors).toEqual([]);
+});

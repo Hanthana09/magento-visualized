@@ -1,11 +1,13 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { Sidebar } from './components/Sidebar';
 import { LessonView } from './components/LessonView';
 import { PrimitivesGallery } from './components/PrimitivesGallery';
+import { Playground } from './playground/Playground';
 import { useProgress } from './progress';
 
 export default function App() {
   const { completed, markDone } = useProgress();
+  const onPlayground = useLocation().pathname.startsWith('/playground');
 
   return (
     <div className="app">
@@ -18,8 +20,12 @@ export default function App() {
           </div>
         </div>
         <nav className="tabs">
-          <span className="tab current">Tutorials</span>
-          <span className="tab disabled" title="Coming soon">Playground</span>
+          <NavLink to="/" className={`tab ${onPlayground ? '' : 'current'}`}>
+            Tutorials
+          </NavLink>
+          <NavLink to="/playground" className={`tab ${onPlayground ? 'current' : ''}`}>
+            Playground
+          </NavLink>
           <span className="tab disabled" title="Coming soon">Exercises</span>
           <span className="tab disabled" title="Coming soon">Reference</span>
         </nav>
@@ -29,6 +35,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/layered-architecture/1" replace />} />
           <Route path="/dev/primitives" element={<PrimitivesGallery />} />
+          <Route path="/playground" element={<Playground />} />
           <Route path="/:lessonId/:step" element={<LessonView onComplete={markDone} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

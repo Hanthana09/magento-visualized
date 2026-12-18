@@ -6,7 +6,7 @@ Audience: developers coming from other stacks (Laravel, Symfony, Spring); skip P
 Name/domain: Magento Visualized (provisional)
 
 ## Current phase
-Phase 1: done (2026-12-18). Phase 0's live Vercel URL is still waiting on the user to import the repo in Vercel.
+Phase 2: done (2026-12-18). MVP (Phases 0 to 2) complete; waiting on the user's decision about publishing. Phase 0's live Vercel URL is still waiting on the user to import the repo in Vercel.
 
 ## Done
 - Starter: engine, request-lifecycle lesson
@@ -19,6 +19,12 @@ Phase 1: done (2026-12-18). Phase 0's live Vercel URL is still waiting on the us
   - `npm run validate` (scripts/validate.ts) and `npm run test:smoke` (Playwright, desktop and 390 px projects, checks console errors and horizontal overflow)
   - GitHub Actions CI (`.github/workflows/ci.yml`), `vercel.json`
 
+- Phase 2 (2026-12-18):
+  - Lessons `object-manager`, `preferences-virtual-types`, `factories-proxies`, `plugins`, `events-observers`, `plugin-vs-observer`
+  - `src/playground/pluginChain.ts`: port of `PluginListGenerator::inheritPlugins` + `Interceptor::___callPlugins`; checked by 5 hand-worked cases in `npm run validate`, which also checks the plugins lesson's trace table
+  - Playground tab (`#/playground`): plugin-chain simulator with presets, sorted order, nesting levels, call trace, result and a di.xml preview; covered by the smoke test
+  - The plugins lesson uses an invented `Vendor\Pricing\Calculator` example (labelled as such); real core code is shown for declarations and `BuiltinPlugin::aroundDispatch`
+
 ## Needs verification
 - (none) All Phase 1 lessons verified against the 2.4.7 tag; sources are listed in each lesson's header comment.
 
@@ -29,6 +35,7 @@ Phase 1: done (2026-12-18). Phase 0's live Vercel URL is still waiting on the us
   - Root route now opens `layered-architecture`
 
 ## Notes
+- Plugin order facts (2.4.7): missing sortOrder = PHP_INT_MIN (runs first); an around plugin nests every plugin sorted after it, while its own before/after stay at the outer level; observers have no sortOrder.
 - Course-wide accuracy facts worth reusing: the compiled DI config is used whenever `generated/metadata/global.php` exists, whatever the deploy mode; in production `pub/static.php` returns 404 unless on-demand static deploy is enabled.
 - Lessons must now provide `nodeIds` and `refs(state)` so validate can check node ids.
 - Code snippets need `lang`; `highlight` was renamed to `focus`.

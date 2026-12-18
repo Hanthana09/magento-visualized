@@ -5,6 +5,8 @@
 import { curriculum } from '../src/curriculum';
 import { lessons } from '../src/lessons';
 import type { Lesson } from '../src/types';
+import { runChain, type PluginDef } from '../src/playground/pluginChain';
+import { pluginLessonTrace } from '../src/lessons/plugins';
 
 const errors: string[] = [];
 const fail = (where: string, msg: string) => errors.push(`${where}: ${msg}`);
@@ -67,6 +69,70 @@ const checkLesson = (key: string, lesson: Lesson) => {
 };
 
 for (const [key, lesson] of Object.entries(lessons)) checkLesson(key, lesson);
+
+// Plugin-chain engine: cases worked out by hand from PluginListGenerator::inheritPlugins and
+// Interceptor::___callPlugins (Magento 2.4.7). The first one is the plugins lesson's example.
+const add = (n: number) => ({ kind: 'add' as const, n });
+const none = { kind: 'none' as const, n: 0 };
+const chainCases: { name: string; plugins: PluginDef[]; input: number; order: string[]; result: number }[] = [
+  {
+    name: 'lesson example',
+    plugins: [
+      { name: 'Discount', sortOrder: 10, before: add(-10) },
+      { name: 'Logger', sortOrder: 20, around: { proceed: true, op: none } },
+      { name: 'Fee', sortOrder: 30, after: add(5) },
+    ],
+    input: 100,
+    order: ['before:Discount', 'around-enter:Logger', 'original', 'after:Fee', 'around-exit:Logger'],
+    result: 113,
+  },
+  {
+    name: 'missing sortOrder runs first',
+    plugins: [
+      { name: 'A', sortOrder: 10, after: add(1) },
+      { name: 'B', after: add(2) },
+    ],
+    input: 10,
+    order: ['original', 'after:B', 'after:A'],
+    result: 15,
+  },
+  {
+    name: 'around nests later plugins; its own after stays outside',
+    plugins: [
+      { name: 'W', sortOrder: 10, around: { proceed: true, op: none }, after: add(1) },
+      { name: 'I', sortOrder: 20, before: add(0), after: add(2) },
+    ],
+    input: 10,
+    order: ['around-enter:W', 'before:I', 'original', 'after:I', 'around-exit:W', 'after:W'],
+    result: 15,
+  },
+  {
+    name: 'around without $proceed skips nested plugins',
+    plugins: [
+      { name: 'C', sortOrder: 10, around: { proceed: false, op: { kind: 'set', n: 7 } } },
+      { name: 'D', sortOrder: 20, after: add(100) },
+    ],
+    input: 10,
+    order: ['around-enter:C', 'around-exit:C'],
+    result: 7,
+  },
+  {
+    name: 'disabled plugin is skipped',
+    plugins: [{ name: 'X', sortOrder: 1, disabled: true, after: add(1) }],
+    input: 10,
+    order: ['original'],
+    result: 12,
+  },
+];
+for (const c of chainCases) {
+  const { trace, result } = runChain(c.plugins, c.input, (x) => Math.round(x * 1.2 * 100) / 100);
+  const order = trace.map((t) => (t.plugin ? `${t.kind}:${t.plugin}` : t.kind));
+  if (JSON.stringify(order) !== JSON.stringify(c.order) || result !== c.result)
+    fail(`plugin chain "${c.name}"`, `got ${order.join(' → ')} = ${result}`);
+}
+const lessonLast = pluginLessonTrace[pluginLessonTrace.length - 1].cells[2];
+if (Number(lessonLast) !== chainCases[0].result || pluginLessonTrace.length !== chainCases[0].order.length)
+  fail('lesson "plugins"', 'trace table does not match the plugin-chain engine');
 
 if (errors.length) {
   console.error(`validate: ${errors.length} problem(s)\n` + errors.map((e) => `  - ${e}`).join('\n'));

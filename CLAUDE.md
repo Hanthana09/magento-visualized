@@ -115,13 +115,13 @@ Exit: chapters 1 and 2 complete.
 
 ### Phase 2: DI, plugins and events (5 to 6 days)
 
-- [ ] `object-manager`: ObjectManager and `di.xml`
-- [ ] `preferences-virtual-types`
-- [ ] `factories-proxies`: factories, proxies, `generated/`
-- [ ] `plugins`: before, around, after; sort order; call stack; limits (final classes, static methods)
-- [ ] `events-observers`
-- [ ] `plugin-vs-observer`: when to use plugin, observer or preference
-- [ ] Playground v1: plugin-chain simulator (add before, around and after plugins with sort orders; show call order and return values). Enable the Playground tab.
+- [x] `object-manager`: ObjectManager and `di.xml`
+- [x] `preferences-virtual-types`
+- [x] `factories-proxies`: factories, proxies, `generated/`
+- [x] `plugins`: before, around, after; sort order; call stack; limits (final classes, static methods)
+- [x] `events-observers`
+- [x] `plugin-vs-observer`: when to use plugin, observer or preference
+- [x] Playground v1: plugin-chain simulator (add before, around and after plugins with sort orders; show call order and return values). Enable the Playground tab.
 
 Exit: chapters 3 and 4 complete; Playground tool works. **MVP: stop here and ask the user whether to publish.**
 
