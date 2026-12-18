@@ -3,6 +3,7 @@ import { areas } from './areas';
 import { cliLifecycle } from './cliLifecycle';
 import { declarativeSchema } from './declarativeSchema';
 import { eav } from './eav';
+import { indexers } from './indexers';
 import { layoutXml } from './layoutXml';
 import { eventsObservers } from './eventsObservers';
 import { factoriesProxies } from './factoriesProxies';
@@ -11,6 +12,7 @@ import { moduleAnatomy } from './moduleAnatomy';
 import { objectManager } from './objectManager';
 import { pluginVsObserver } from './pluginVsObserver';
 import { requirejs } from './requirejs';
+import { scopes } from './scopes';
 import { plugins } from './plugins';
 import { preferencesVirtualTypes } from './preferencesVirtualTypes';
 import { resourceModels } from './resourceModels';
@@ -45,4 +47,6 @@ export const lessons: Record<string, Lesson> = {
   [requirejs.id]: requirejs,
   [uiComponents.id]: uiComponents,
   [themesHyva.id]: themesHyva,
+  [scopes.id]: scopes,
+  [indexers.id]: indexers,
 };

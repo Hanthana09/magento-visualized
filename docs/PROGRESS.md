@@ -6,7 +6,7 @@ Audience: developers coming from other stacks (Laravel, Symfony, Spring); skip P
 Name/domain: Magento Visualized (provisional)
 
 ## Current phase
-Phase 4: done (2026-12-18). MVP publish decision still open; Phase 0's live Vercel URL is still waiting on the user to import the repo in Vercel.
+Phase 5: in progress (2026-12-18). Done: `scopes`, `indexers`. Left: `caching` (sources partly checked: cache.xml types, Product::getIdentities, PageCache LayoutPlugin X-Magento-Tags, Config BUILT_IN/VARNISH), `queues-cron`, `acl-admin`, then the phase gate. MVP publish decision and the Vercel import are still open.
 
 ## Done
 - Starter: engine, request-lifecycle lesson

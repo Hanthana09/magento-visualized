@@ -146,8 +146,8 @@ Exit: chapter 6 complete.
 
 ### Phase 5: Platform services (5 to 6 days)
 
-- [ ] `scopes`: websites, stores, store views, config scope resolution
-- [ ] `indexers`: Update on Save vs Schedule, mview, changelog tables
+- [x] `scopes`: websites, stores, store views, config scope resolution
+- [x] `indexers`: Update on Save vs Schedule, mview, changelog tables
 - [ ] `caching`: cache types and tags, full page cache, Varnish and ESI
 - [ ] `queues-cron`: message queues (consumers) and cron
 - [ ] `acl-admin`: admin routes, ACL, UI listings and forms
